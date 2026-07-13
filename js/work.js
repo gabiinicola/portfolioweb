@@ -15,14 +15,14 @@ document.addEventListener("DOMContentLoaded", () => {
         reels: [
 
             {
-                video: "https://player.cloudinary.com/embed/?cloud_name=p1jvfqwn&public_id=reel-02_sxpiq2",
+                video: "https://res.cloudinary.com/p1jvfqwn/video/upload/reel-02_sxpiq2.mp4",
                 client: "Reel de Ejemplo",
                 type: "Reel · 2026",
                 url: "https://player.cloudinary.com/embed/?cloud_name=p1jvfqwn&public_id=reel-02_sxpiq2"
             },
 
             {
-                video: "https://player.cloudinary.com/embed/?cloud_name=p1jvfqwn&public_id=reel-01_q65q3m4",
+                video: "https://res.cloudinary.com/p1jvfqwn/video/upload/reel-01_q65q3m.mp4",
                 client: "Reel de Ejemplo",
                 type: "Reel · 2026",
                 url: "https://instagram.com/"
@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", () => {
             },
 
             {
-                video: "https://player.cloudinary.com/embed/?cloud_name=p1jvfqwn&public_id=port_jilm99",
+                video: "https://res.cloudinary.com/p1jvfqwn/video/upload/gatito_bl8mxt.mp4",
                 client: "Motion Graphics",
                 type: "After Effects",
                 url: "https://player.cloudinary.com/embed/?cloud_name=p1jvfqwn&public_id=port_jilm99"
