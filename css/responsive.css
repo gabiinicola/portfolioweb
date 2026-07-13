@@ -1,0 +1,398 @@
+/* ==========================================================
+   GABIEDICION PORTFOLIO
+   Version: 1.0
+   File: responsive.css
+========================================================== */
+
+
+/* ==========================================================
+   1200px
+========================================================== */
+
+@media (max-width:1200px){
+
+    .container{
+
+        padding:0 48px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   992px
+========================================================== */
+
+@media (max-width:992px){
+
+    .container{
+
+        padding:0 40px;
+
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+
+        padding:140px 0;
+
+    }
+
+    .hero__title{
+
+        font-size:clamp(4rem,10vw,6rem);
+
+    }
+
+    .hero__subtitle{
+
+        font-size:1.2rem;
+
+    }
+
+    /* ================= WORK ================= */
+
+    .work{
+
+        padding:140px 0;
+
+    }
+
+    .work__grid{
+
+        grid-template-columns:1fr;
+
+        gap:72px;
+
+    }
+
+    .work__card:nth-child(2){
+
+        transform:none;
+
+    }
+
+    .work__video{
+
+        max-width:380px;
+
+        margin:0 auto;
+
+    }
+
+    .work__info{
+
+        text-align:center;
+
+    }
+
+    .work__header{
+
+        justify-content:center;
+
+        gap:32px;
+
+    }
+
+    /* ================= EXPERIENCE ================= */
+
+    .experience{
+
+        padding:140px 0;
+
+    }
+
+    .experience__item{
+
+        grid-template-columns:1fr;
+
+        gap:20px;
+
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about{
+
+        padding:140px 0;
+
+    }
+
+    .about__content{
+
+        grid-template-columns:1fr;
+
+        gap:72px;
+
+    }
+
+    /* ================= CONTACT ================= */
+
+    .contact{
+
+        padding:140px 0;
+
+    }
+
+    .contact__buttons{
+
+        grid-template-columns:1fr;
+
+    }
+
+}
+
+
+/* ==========================================================
+   768px
+========================================================== */
+
+@media (max-width:768px){
+
+    .container{
+
+        padding:0 28px;
+
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .navbar__menu{
+
+        display:none;
+
+    }
+
+    .navbar__actions{
+
+        gap:10px;
+
+    }
+
+    /* ================= HERO ================= */
+
+    .hero{
+
+        min-height:100svh;
+
+        display:flex;
+
+        align-items:center;
+
+    }
+
+    .hero__title{
+
+        font-size:4rem;
+
+    }
+
+    .hero__subtitle{
+
+        font-size:1.1rem;
+
+        max-width:420px;
+
+    }
+
+    .hero__cta{
+
+        margin-top:56px;
+
+    }
+
+    /* ================= WORK ================= */
+
+    .work__header{
+
+        flex-direction:column;
+
+        gap:18px;
+
+    }
+
+    .work__controls{
+
+        opacity:1;
+
+    }
+
+    .work__video{
+
+        max-width:340px;
+
+    }
+
+    /* ================= EXPERIENCE ================= */
+
+    .experience__company{
+
+        font-size:2rem;
+
+    }
+
+    .experience__stats{
+
+        gap:20px;
+
+    }
+
+    /* ================= ABOUT ================= */
+
+    .about__title{
+
+        font-size:3rem;
+
+    }
+
+    .about__description p{
+
+        font-size:1.05rem;
+
+    }
+
+    /* ================= CONTACT ================= */
+
+    .contact__title{
+
+        font-size:3rem;
+
+    }
+
+}
+
+
+/* ==========================================================
+   576px
+========================================================== */
+
+@media (max-width:576px){
+
+    .container{
+
+        padding:0 22px;
+
+    }
+
+    .hero{
+
+        padding:120px 0;
+
+    }
+
+    .hero__title{
+
+        font-size:3.2rem;
+
+    }
+
+    .hero__subtitle{
+
+        font-size:1rem;
+
+    }
+
+    .hero__cta{
+
+        width:100%;
+
+        justify-content:center;
+
+    }
+
+    .work{
+
+        padding:120px 0;
+
+    }
+
+    .work__video{
+
+        max-width:300px;
+
+    }
+
+    .experience{
+
+        padding:120px 0;
+
+    }
+
+    .experience__company{
+
+        font-size:1.7rem;
+
+    }
+
+    .about{
+
+        padding:120px 0;
+
+    }
+
+    .about__title{
+
+        font-size:2.6rem;
+
+    }
+
+    .contact{
+
+        padding:120px 0;
+
+    }
+
+    .contact__title{
+
+        font-size:2.6rem;
+
+    }
+
+    .contact__button{
+
+        padding:22px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   420px
+========================================================== */
+
+@media (max-width:420px){
+
+    .container{
+
+        padding:0 18px;
+
+    }
+
+    .hero__title{
+
+        font-size:2.7rem;
+
+    }
+
+    .hero__subtitle{
+
+        font-size:.95rem;
+
+    }
+
+    .work__video{
+
+        max-width:100%;
+
+    }
+
+    .contact__button{
+
+        font-size:.95rem;
+
+    }
+
+}

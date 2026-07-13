@@ -1,0 +1,153 @@
+/* ==========================================================
+   GABIEDICION PORTFOLIO
+   Version: 0.5
+   File: experience.css
+========================================================== */
+
+.experience{
+
+    padding:180px 0;
+
+    background:var(--color-background);
+
+}
+
+.experience .container{
+
+    max-width:1100px;
+
+    margin:0 auto;
+
+}
+
+.experience__item{
+
+    display:grid;
+
+    grid-template-columns:220px 1fr;
+
+    gap:48px;
+
+    padding:56px 0;
+
+    border-bottom:var(--border);
+
+}
+
+.experience__year{
+
+    font-size:.95rem;
+
+    font-weight:500;
+
+    color:var(--color-text-secondary);
+
+    letter-spacing:.05em;
+
+}
+
+.experience__content{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:14px;
+
+}
+
+.experience__company{
+
+    font-size:clamp(2rem,3vw,2.8rem);
+
+    font-weight:600;
+
+    line-height:1;
+
+    letter-spacing:-.04em;
+
+    color:var(--color-text);
+
+}
+
+.experience__role{
+
+    font-size:1.1rem;
+
+    color:var(--color-text-secondary);
+
+}
+
+.experience__description{
+
+    max-width:650px;
+
+    line-height:1.7;
+
+    color:var(--color-text-secondary);
+
+}
+
+.experience__stats{
+
+    display:flex;
+
+    gap:32px;
+
+    margin-top:18px;
+
+    flex-wrap:wrap;
+
+}
+
+.experience__stat{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:4px;
+
+}
+
+.experience__number{
+
+    font-size:1.6rem;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.experience__label{
+
+    font-size:.9rem;
+
+    color:var(--color-text-secondary);
+
+}
+
+.experience__item:last-child{
+
+    border-bottom:none;
+
+}
+
+@media (max-width:900px){
+
+    .experience__item{
+
+        grid-template-columns:1fr;
+
+        gap:18px;
+
+    }
+
+    .experience__company{
+
+        font-size:2rem;
+
+    }
+
+}

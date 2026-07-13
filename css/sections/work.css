@@ -1,0 +1,399 @@
+/* ==========================================================
+   GABIEDICION PORTFOLIO
+   Version: 0.4
+   File: work.css
+========================================================== */
+
+
+/* ==========================================================
+   WORK
+========================================================== */
+
+.work{
+
+    padding:180px 0;
+
+    background:var(--color-bg);
+
+}
+
+
+/* ==========================================================
+   GRID
+========================================================== */
+
+.work__grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:32px;
+
+    align-items:start;
+
+}
+
+
+/* ==========================================================
+   CARD
+========================================================== */
+
+.work__card{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+
+/* La tarjeta central sobresale un poco */
+
+
+
+
+/* ==========================================================
+   HEADER
+========================================================== */
+
+.work__header{
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    margin-bottom:18px;
+
+}
+
+
+/* ==========================================================
+   CATEGORY
+========================================================== */
+
+.work__category{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:2px;
+
+}
+
+.work__number{
+
+    font-size:.8rem;
+
+    font-weight:600;
+
+    color:var(--color-accent);
+
+    letter-spacing:.08em;
+
+}
+
+.work__title{
+
+    font-size:1.15rem;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+
+/* ==========================================================
+   CONTROLS
+========================================================== */
+
+.work__controls{
+
+    display:flex;
+
+    gap:8px;
+
+    opacity:0;
+
+    transition:var(--transition);
+
+}
+
+.work__card:hover .work__controls{
+
+    opacity:1;
+
+}
+
+.work__button{
+
+    width:38px;
+
+    height:38px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:999px;
+
+    border:var(--border);
+
+    background:var(--color-surface);
+
+    backdrop-filter:blur(16px);
+
+    -webkit-backdrop-filter:blur(16px);
+
+    transition:var(--transition);
+
+}
+
+.work__button:hover{
+
+    transform:translateY(-2px);
+
+    border-color:var(--color-accent);
+
+}
+
+
+/* ==========================================================
+   VIDEO
+========================================================== */
+
+.work__video{
+
+    position:relative;
+
+    width:325px;
+
+    aspect-ratio:9/16;
+
+    margin:0 auto;
+
+    overflow:hidden;
+
+    border-radius:28px;
+
+    background:#DCDCDC;
+
+    box-shadow:var(--shadow-md);
+
+
+
+}
+
+
+
+/* ==========================================================
+   OVERLAY
+========================================================== */
+
+
+
+
+
+
+
+
+/* ==========================================================
+   INFO
+========================================================== */
+
+.work__info{
+
+    margin-top:18px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:6px;
+
+}
+
+.work__client{
+
+    font-size:1rem;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+}
+
+.work__meta{
+
+    font-size:.92rem;
+
+    color:var(--color-text-secondary);
+
+}
+
+
+/* ==========================================================
+   ANIMATION READY
+========================================================== */
+
+.work__card{
+
+    display:flex;
+
+    flex-direction:column;
+
+    opacity:1;
+
+    transform:none;
+
+}
+
+/* ==========================================================
+   TIKTOK
+========================================================== */
+
+.work__grid{
+
+    grid-template-columns:1fr 1fr 1.25fr;
+
+}
+
+.work__tiktok{
+
+    width:325px;
+
+    margin:0 auto;
+
+    border-radius:28px;
+
+    overflow:hidden;
+
+    background:#fff;
+
+    box-shadow:var(--shadow-md);
+
+
+}
+
+.work__video video{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    border-radius:28px;
+
+}
+
+.tiktok-slide iframe,
+.tiktok-slide blockquote{
+
+    width:100% !important;
+
+    max-width:340px !important;
+
+    margin:auto !important;
+
+}
+
+.tiktok-slide{
+
+    display:none;
+
+    width:100%;
+
+    padding:20px;
+
+}
+
+.tiktok-slide.active{
+
+    display:flex;
+
+    justify-content:center;
+
+}
+
+.tiktok-slide blockquote{
+
+    margin:0 auto !important;
+
+}
+
+/* ==========================================================
+   SOUND BUTTON
+========================================================== */
+
+.work__video{
+
+    cursor:pointer;
+
+}
+
+.work__video video{
+
+    transition:.35s ease;
+
+}
+
+.work__video:hover video{
+
+    transform:scale(1.015);
+
+}
+
+
+
+/* ==========================================================
+   VIDEO HINT
+========================================================== */
+
+.work__hint{
+
+    position:absolute;
+
+    left:50%;
+    bottom:18px;
+
+    transform:translateX(-50%) translateY(10px);
+
+    background:rgba(255,255,255,.88);
+
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+
+    padding:10px 16px;
+
+    border-radius:999px;
+
+    font-size:.82rem;
+
+    font-weight:500;
+
+    color:#111;
+
+    opacity:0;
+
+    pointer-events:none;
+
+    transition:.35s;
+
+    white-space:nowrap;
+
+}
+
+.work__video:hover .work__hint{
+
+    opacity:1;
+
+    transform:translateX(-50%) translateY(0);
+
+}

@@ -1,0 +1,328 @@
+/* ==========================================================
+   GABIEDICION PORTFOLIO
+   Version: 0.6
+   File: about.css
+========================================================== */
+
+.about{
+
+    padding:180px 0;
+
+    background:var(--color-surface);
+
+}
+
+.about .container{
+
+    max-width:1200px;
+
+    margin:0 auto;
+
+}
+
+.about__content{
+
+    display:grid;
+
+    grid-template-columns:1.4fr .8fr;
+
+    gap:120px;
+
+    align-items:start;
+
+}
+
+
+/* ==========================================================
+   LEFT
+========================================================== */
+
+.about__title{
+
+    font-size:clamp(3rem,5vw,5rem);
+
+    line-height:.95;
+
+    letter-spacing:-.05em;
+
+    margin-bottom:48px;
+
+}
+
+.about__description{
+
+    max-width:620px;
+
+}
+
+.about__description p{
+
+    font-size:1.15rem;
+
+    line-height:1.9;
+
+    color:var(--color-text-secondary);
+
+    margin-bottom:28px;
+
+}
+
+.about__education{
+
+    margin-top:60px;
+
+}
+
+.about__education-title{
+
+    font-size:.85rem;
+
+    text-transform:uppercase;
+
+    letter-spacing:.08em;
+
+    color:var(--color-text-secondary);
+
+    margin-bottom:18px;
+
+}
+
+.about__education-degree{
+
+    font-size:1.35rem;
+
+    font-weight:600;
+
+    color:var(--color-text);
+
+    margin-bottom:8px;
+
+}
+
+.about__education-school{
+
+    color:var(--color-text-secondary);
+
+    line-height:1.7;
+
+}
+
+
+/* ==========================================================
+   RIGHT
+========================================================== */
+
+.about__sidebar{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:60px;
+
+}
+
+.about__group{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.about__group-title{
+
+    font-size:.85rem;
+
+    text-transform:uppercase;
+
+    letter-spacing:.08em;
+
+    color:var(--color-text-secondary);
+
+    margin-bottom:20px;
+
+}
+
+.about__skill{
+
+    display:grid;
+
+    grid-template-columns:1fr auto;
+
+    gap:10px 16px;
+
+    padding:18px 0;
+
+    border-bottom:var(--border);
+
+    align-items:center;
+
+}
+
+.about__skill:last-child{
+
+    border-bottom:none;
+
+}
+
+.about__skill-name{
+
+    font-size:1rem;
+
+    font-weight:500;
+
+}
+
+.about__skill-level{
+
+    color:var(--color-text-secondary);
+
+    font-size:.95rem;
+
+}
+
+.about__focus{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+.about__focus span{
+
+    font-size:1rem;
+
+    color:var(--color-text);
+
+}
+
+
+/* ==========================================================
+   RESPONSIVE
+========================================================== */
+
+@media (max-width:950px){
+
+    .about__content{
+
+        grid-template-columns:1fr;
+
+        gap:72px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   SKILL DOTS
+========================================================== */
+
+.about__skill-dots{
+
+    grid-column:1 / -1;
+
+    display:flex;
+
+    gap:8px;
+
+    margin-top:4px;
+
+}
+
+.about__skill-dots span{
+
+    width:9px;
+
+    height:9px;
+
+    border-radius:50%;
+
+    background:rgba(120,120,120,.25);
+
+    transition:var(--transition);
+
+}
+
+.about__skill-dots span.active{
+
+    background:#8B5CF6;
+
+    box-shadow:0 0 12px rgba(139,92,246,.45);
+
+    transition:all .3s ease;
+
+}
+
+
+.about__skill:hover .about__skill-dots span.active{
+
+    animation:skillBounce .45s ease forwards;
+
+}
+
+.about__skill:hover .about__skill-dots span.active:nth-child(1){animation-delay:0s;}
+.about__skill:hover .about__skill-dots span.active:nth-child(2){animation-delay:.03s;}
+.about__skill:hover .about__skill-dots span.active:nth-child(3){animation-delay:.06s;}
+.about__skill:hover .about__skill-dots span.active:nth-child(4){animation-delay:.09s;}
+.about__skill:hover .about__skill-dots span.active:nth-child(5){animation-delay:.12s;}
+.about__skill:hover .about__skill-dots span.active:nth-child(6){animation-delay:.15s;}
+.about__skill:hover .about__skill-dots span.active:nth-child(7){animation-delay:.18s;}
+.about__skill:hover .about__skill-dots span.active:nth-child(8){animation-delay:.21s;}
+.about__skill:hover .about__skill-dots span.active:nth-child(9){animation-delay:.24s;}
+.about__skill:hover .about__skill-dots span.active:nth-child(10){animation-delay:.27s;}
+
+@keyframes skillBounce{
+
+    0%{
+
+        transform:translateY(0) scale(1);
+
+    }
+
+    50%{
+
+        transform:translateY(-5px) scale(1.2);
+
+    }
+
+    100%{
+
+        transform:translateY(0) scale(1);
+
+    }
+
+}
+
+
+.about__skill-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:12px;
+
+}
+
+.about__skill-icon{
+
+    width:26px;
+
+    height:26px;
+
+    object-fit:contain;
+
+    transition:transform .3s ease;
+
+}
+
+.about__skill:hover .about__skill-icon{
+
+    transform:rotate(-8deg) scale(1.08);
+
+}

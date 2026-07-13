@@ -1,0 +1,275 @@
+/* ==========================================================
+   GABIEDICION PORTFOLIO
+   Version: 0.1
+   File: variables.css
+========================================================== */
+
+
+/* ==========================================================
+   FUENTES
+========================================================== */
+
+@font-face {
+    font-family: "Neue Montreal";
+    src: url("../assets/fonts/NeueMontreal-Regular.otf") format("opentype");
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Neue Montreal";
+    src: url("../assets/fonts/NeueMontreal-Medium.otf") format("opentype");
+    font-weight: 500;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: "Neue Montreal";
+    src: url("../assets/fonts/NeueMontreal-Bold.otf") format("opentype");
+    font-weight: 700;
+    font-style: normal;
+}
+
+
+/* ==========================================================
+   TEMA CLARO
+========================================================== */
+
+:root{
+
+    /* ======================================================
+       COLORES
+    ====================================================== */
+
+    --color-bg:#FAFAF8;
+
+    --color-surface:rgba(255,255,255,.68);
+
+    --color-surface-solid:#FFFFFF;
+
+    --color-text:#111111;
+
+    --color-text-secondary:#707070;
+
+    --color-border:rgba(17,17,17,.08);
+
+    --color-accent:#63D48B;
+
+    --color-accent-hover:#58C680;
+
+    --color-white:#FFFFFF;
+
+    --color-black:#111111;
+
+    
+
+
+    /* ======================================================
+       TIPOGRAFÍA
+    ====================================================== */
+
+    --font-primary:"Neue Montreal",sans-serif;
+
+    --font-size-xs:.75rem;
+    --font-size-sm:.875rem;
+    --font-size-md:1rem;
+    --font-size-lg:1.125rem;
+    --font-size-xl:1.5rem;
+    --font-size-2xl:2rem;
+    --font-size-3xl:3rem;
+    --font-size-4xl:4rem;
+
+    --font-size-hero:clamp(3.8rem,8vw,7rem);
+
+    --weight-regular:400;
+    --weight-medium:500;
+    --weight-bold:700;
+
+    --line-tight:.95;
+    --line-normal:1.45;
+    --line-loose:1.7;
+
+    --tracking-tight:-.05em;
+    --tracking-normal:-.025em;
+    --tracking-wide:.08em;
+
+
+    /* ======================================================
+       ESPACIADOS
+    ====================================================== */
+
+    --space-0:0;
+
+    --space-1:4px;
+    --space-2:8px;
+    --space-3:12px;
+    --space-4:16px;
+    --space-5:24px;
+    --space-6:32px;
+    --space-7:48px;
+    --space-8:64px;
+    --space-9:96px;
+    --space-10:128px;
+    --space-11:160px;
+
+
+    /* ======================================================
+       LAYOUT
+    ====================================================== */
+
+    --container:1280px;
+
+    --container-small:960px;
+
+    --section-padding:160px;
+
+
+    /* ======================================================
+       NAVBAR
+    ====================================================== */
+
+    --navbar-width:92%;
+
+    --navbar-max-width:1280px;
+
+    --navbar-height:74px;
+
+
+    /* ======================================================
+       BORDES
+    ====================================================== */
+
+    --border:1px solid var(--color-border);
+
+    --radius-xs:6px;
+    --radius-sm:10px;
+    --radius-md:16px;
+    --radius-lg:24px;
+    --radius-xl:36px;
+    --radius-full:999px;
+
+
+    /* ======================================================
+       GLASS
+    ====================================================== */
+
+    --glass-blur:22px;
+
+
+    /* ======================================================
+       SOMBRAS
+    ====================================================== */
+
+    --shadow-xs:
+        0 2px 8px rgba(0,0,0,.03);
+
+    --shadow-sm:
+        0 8px 20px rgba(0,0,0,.04);
+
+    --shadow-md:
+        0 12px 35px rgba(0,0,0,.06);
+
+    --shadow-lg:
+        0 24px 60px rgba(0,0,0,.08);
+
+
+    /* ======================================================
+       TRANSICIONES
+    ====================================================== */
+
+    --ease:cubic-bezier(.22,.61,.36,1);
+
+    --transition-fast:.2s var(--ease);
+
+    --transition:.3s var(--ease);
+
+    --transition-slow:.5s var(--ease);
+
+
+    /* ======================================================
+       Z INDEX
+    ====================================================== */
+
+    --z-navbar:1000;
+
+    --z-overlay:1500;
+
+    --z-modal:2000;
+
+    --z-loader:3000;
+
+}
+
+
+/* ==========================================================
+   MODO OSCURO
+========================================================== */
+
+[data-theme="dark"]{
+
+    --color-bg:#0F1011;
+
+    --color-surface:rgba(18,18,18,.70);
+
+    --color-surface-solid:#171717;
+
+    --color-text:#F5F5F5;
+
+    --color-text-secondary:#A9A9A9;
+
+    --color-border:rgba(255,255,255,.08);
+
+    --color-accent:#63D48B;
+
+    --color-accent-hover:#79E49D;
+    --color-card:#171B22;
+
+--color-card-hover:#1F2530;
+
+    --shadow-xs:
+        0 2px 8px rgba(0,0,0,.25);
+
+    --shadow-sm:
+        0 8px 20px rgba(0,0,0,.30);
+
+    --shadow-md:
+        0 12px 35px rgba(0,0,0,.40);
+
+    --shadow-lg:
+        0 24px 60px rgba(0,0,0,.50);
+
+}
+
+/* ======================================================
+   DARK MODE
+====================================================== */
+
+body.dark{
+
+    --color-bg:#0F1115;
+
+    --color-surface:rgba(20,24,31,.72);
+
+    --color-surface-solid:#171B22;
+
+    --color-text:#F5F7FA;
+
+    --color-text-secondary:#A5ACB8;
+
+    --color-border:rgba(255,255,255,.08);
+
+    --color-accent:#6EE7A2;
+
+    --color-accent-hover:#5FD892;
+
+}
+
+/* ==========================================================
+   BREAKPOINTS
+
+   Mobile  : 576px
+   Tablet  : 768px
+   Laptop  : 1024px
+   Desktop : 1280px
+
+========================================================== */
