@@ -33,17 +33,17 @@ document.addEventListener("DOMContentLoaded", () => {
         motion: [
 
             {
-                video: "assets/videos/motion/gatito.mp4",
+                video: "#",
                 client: "Motion Graphics",
                 type: "After Effects",
-                url: "#"
+                url: "https://player.cloudinary.com/embed/?cloud_name=p1jvfqwn&public_id=gatito_hrao9l"
             },
 
             {
-                video: "assets/videos/motion/port.mp4",
+                video: "#",
                 client: "Motion Graphics",
                 type: "After Effects",
-                url: "#"
+                url: "https://player.cloudinary.com/embed/?cloud_name=p1jvfqwn&public_id=port_jilm99"
             }
 
         ],
