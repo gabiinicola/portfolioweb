@@ -58,8 +58,8 @@ const lenis = new Lenis({
   smooth: true,
   mouseMultiplier: 1,
   smoothWheel: true,
-  wheelMultiplier: 0.5, // <--- AQUÍ CONTROLAS LA VELOCIDAD DE LA RUEDA (bájamelo a 0.5 para que vaya muy lento)
-  lerp: 0.08,          // <--- Cuánto más bajo (ej. 0.04), más lento y pesado se siente el scroll
+  wheelMultiplier: 0.8, // <--- AQUÍ CONTROLAS LA VELOCIDAD DE LA RUEDA (bájamelo a 0.5 para que vaya muy lento)
+  lerp: 0.2,          // <--- Cuánto más bajo (ej. 0.04), más lento y pesado se siente el scroll
 });
 
 // Bucle de animación necesario para que funcione
