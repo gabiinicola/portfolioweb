@@ -16,6 +16,15 @@ document.addEventListener("DOMContentLoaded", () => {
        GLOW FOLLOW
     ====================================================== */
 
+
+
+
+
+
+
+
+   
+
     interactiveElements.forEach(element => {
 
         element.addEventListener("mousemove", (event) => {
@@ -38,6 +47,32 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
     });
+
+
+// Inicializar Lenis
+const lenis = new Lenis({
+  duration: 1.2,     // Duración de la animación
+  easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Curva de aceleración
+  direction: 'vertical',
+  gestureDirection: 'vertical',
+  smooth: true,
+  mouseMultiplier: 1,
+  smoothWheel: true,
+  wheelMultiplier: 0.8, // <--- AQUÍ CONTROLAS LA VELOCIDAD DE LA RUEDA (bájamelo a 0.5 para que vaya muy lento)
+  lerp: 0.08,          // <--- Cuánto más bajo (ej. 0.04), más lento y pesado se siente el scroll
+});
+
+// Bucle de animación necesario para que funcione
+function raf(time) {
+  lenis.raf(time);
+  requestAnimationFrame(raf);
+}
+
+requestAnimationFrame(raf);
+
+
+
+   
 
     /* ======================================================
        BUTTON PRESS EFFECT
