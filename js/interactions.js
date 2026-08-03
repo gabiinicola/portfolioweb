@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
         e.preventDefault();
 
         // Multiplicamos el movimiento por 0.35 (puedes subirlo a 0.45 o bajarlo a 0.25)
-        const velocidadLenta = e.deltaY * 0.35; 
+        const velocidadLenta = e.deltaY * 0.75; 
 
         // Movemos la ventana de forma instantánea al movimiento pero con paso reducido
         window.scrollBy({
