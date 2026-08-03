@@ -7,23 +7,14 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     /* ======================================================
-       SELECT ALL INTERACTIVE ELEMENTS
+        SELECT ALL INTERACTIVE ELEMENTS
     ====================================================== */
 
     const interactiveElements = document.querySelectorAll(".interactive");
 
     /* ======================================================
-       GLOW FOLLOW
+        GLOW FOLLOW
     ====================================================== */
-
-
-
-
-
-
-
-
-   
 
     interactiveElements.forEach(element => {
 
@@ -49,37 +40,27 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 
-// Inicializar Lenis
-window.addEventListener("wheel", (e) => {
-    // Evitamos el comportamiento por defecto
-    e.preventDefault();
+    /* ======================================================
+        CUSTOM SLOW SCROLL (Cero delay, más lento)
+    ====================================================== */
 
-    // Multiplicamos el movimiento de la rueda por un número menor a 1 (ej: 0.3 o 0.4)
-    // Cuanto más bajo sea el número, más lento se moverá.
-    const velocidadLenta = e.deltaY * 0.35; 
+    window.addEventListener("wheel", (e) => {
+        // Evitamos el comportamiento por defecto de la rueda
+        e.preventDefault();
 
-    // Movemos la ventana de forma instantánea pero con el paso reducido
-    window.scrollBy({
-        top: velocidadLenta,
-        behavior: 'auto' // 'auto' hace que sea instantáneo al movimiento de tu mano
-    });
-}, { passive: false });// Controla cu         // <--- Cuánto más bajo (ej. 0.04), más lento y pesado se siente el scroll
+        // Multiplicamos el movimiento por 0.35 (puedes subirlo a 0.45 o bajarlo a 0.25)
+        const velocidadLenta = e.deltaY * 0.35; 
 
+        // Movemos la ventana de forma instantánea al movimiento pero con paso reducido
+        window.scrollBy({
+            top: velocidadLenta,
+            behavior: 'auto' 
+        });
+    }, { passive: false });
 
-// Bucle de animación necesario para que funcione
-function raf(time) {
-  lenis.raf(time);
-  requestAnimationFrame(raf);
-}
-
-requestAnimationFrame(raf);
-
-
-
-   
 
     /* ======================================================
-       BUTTON PRESS EFFECT
+        BUTTON PRESS EFFECT
     ====================================================== */
 
     interactiveElements.forEach(element => {
