@@ -39,26 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-
-    /* ======================================================
-        CUSTOM SLOW SCROLL (Cero delay, más lento)
-    ====================================================== */
-
-    window.addEventListener("wheel", (e) => {
-        // Evitamos el comportamiento por defecto de la rueda
-        e.preventDefault();
-
-        // Multiplicamos el movimiento por 0.35 (puedes subirlo a 0.45 o bajarlo a 0.25)
-        const velocidadLenta = e.deltaY * 0.75; 
-
-        // Movemos la ventana de forma instantánea al movimiento pero con paso reducido
-        window.scrollBy({
-            top: velocidadLenta,
-            behavior: 'auto' 
-        });
-    }, { passive: false });
-
-
     /* ======================================================
         BUTTON PRESS EFFECT
     ====================================================== */
