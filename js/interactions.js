@@ -51,11 +51,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 // Inicializar Lenis
 const lenis = new Lenis({
-  duration: 0.5,       // Tiempo que tarda en llegar al destino (puedes subirlo a 1.5 o 2 para que sea más lento)
+  duration: 0,       // Tiempo que tarda en llegar al destino (puedes subirlo a 1.5 o 2 para que sea más lento)
   easing: (t) => 1 - Math.pow(1 - t, 3), // Una curva suave de frenado
   direction: 'vertical',
   smoothWheel: true,
-  wheelMultiplier: 0.6, // Controla cu         // <--- Cuánto más bajo (ej. 0.04), más lento y pesado se siente el scroll
+  wheelMultiplier: 0.9, // Controla cu         // <--- Cuánto más bajo (ej. 0.04), más lento y pesado se siente el scroll
 });
 
 // Bucle de animación necesario para que funcione
