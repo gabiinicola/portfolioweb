@@ -50,13 +50,21 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 // Inicializar Lenis
-const lenis = new Lenis({
-  duration: 1.0,       // Duración del desplazamiento (puedes ajustarlo: más alto = más largo el frenado)
-  easing: (t) => 1 - Math.pow(1 - t, 4), // <--- Curva Ease Out fuerte: arranca al toque y frena suavemente al final
-  direction: 'vertical',
-  smoothWheel: true,
-  wheelMultiplier: 0.8,// Controla cu         // <--- Cuánto más bajo (ej. 0.04), más lento y pesado se siente el scroll
-});
+window.addEventListener("wheel", (e) => {
+    // Evitamos el comportamiento por defecto
+    e.preventDefault();
+
+    // Multiplicamos el movimiento de la rueda por un número menor a 1 (ej: 0.3 o 0.4)
+    // Cuanto más bajo sea el número, más lento se moverá.
+    const velocidadLenta = e.deltaY * 0.35; 
+
+    // Movemos la ventana de forma instantánea pero con el paso reducido
+    window.scrollBy({
+        top: velocidadLenta,
+        behavior: 'auto' // 'auto' hace que sea instantáneo al movimiento de tu mano
+    });
+}, { passive: false });// Controla cu         // <--- Cuánto más bajo (ej. 0.04), más lento y pesado se siente el scroll
+
 
 // Bucle de animación necesario para que funcione
 function raf(time) {
