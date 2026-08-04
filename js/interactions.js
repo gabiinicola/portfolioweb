@@ -12,32 +12,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const interactiveElements = document.querySelectorAll(".interactive");
 
-    /* ======================================================
-        GLOW FOLLOW
-    ====================================================== */
+   /* ==========================================================
+   GABIEDICION PORTFOLIO - GLOBAL GLOW MOUSEMOVE
+========================================================== */
 
-    interactiveElements.forEach(element => {
+document.addEventListener("DOMContentLoaded", () => {
+    const globalGlow = document.querySelector(".global-glow");
 
-        element.addEventListener("mousemove", (event) => {
+    if (globalGlow) {
+        window.addEventListener("mousemove", (event) => {
+            const x = event.clientX;
+            const y = event.clientY;
 
-            const rect = element.getBoundingClientRect();
-
-            const x = event.clientX - rect.left;
-            const y = event.clientY - rect.top;
-
-            element.style.setProperty("--mouse-x", `${x}px`);
-            element.style.setProperty("--mouse-y", `${y}px`);
-
+            // Movemos el brillo global a la posición exacta del mouse
+            globalGlow.style.left = `${x}px`;
+            globalGlow.style.top = `${y}px`;
+            
+            // Hacemos visible el brillo al mover el mouse
+            globalGlow.style.opacity = "1";
         });
 
-        element.addEventListener("mouseleave", () => {
-
-            element.style.setProperty("--mouse-x", "50%");
-            element.style.setProperty("--mouse-y", "50%");
-
+        // Si el mouse sale de la ventana, desvanece el brillo
+        window.addEventListener("mouseleave", () => {
+            globalGlow.style.opacity = "0";
         });
-
-    });
+    }
+});
 
     /* ======================================================
         BUTTON PRESS EFFECT
