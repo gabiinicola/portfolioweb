@@ -371,7 +371,7 @@ a,
     border-radius: 50%;
     
     /* Gradiente con tono violeta suave */
-    background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(147, 51, 234, 0.04) 45%, transparent 70%);
+    background: radial-gradient(circle, rgba(70, 240, 160, 0.12) 0%, rgba(70, 240, 160, 0.03) 40%, transparent 70%);
     
     pointer-events: none;
     z-index: 999;
