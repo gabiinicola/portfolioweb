@@ -391,10 +391,31 @@ a,
 }
 
 
+/* ==========================================================
+   BACKGROUND GRID PATTERN (Animado y Sutil)
+========================================================== */
+
+@keyframes moveGrid {
+    0% {
+        background-position: 0 0;
+    }
+    100% {
+        background-position: 56px 56px; /* Se desplaza exactamente el tamaño de una celda para que el bucle sea perfecto */
+    }
+}
+
 body {
     background-image: 
         linear-gradient(to right, var(--color-border) 1px, transparent 1px),
         linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
-    background-size: 48px 48px;
-    background-position: center top;
+    background-size: 56px 56px;
+    animation: moveGrid 20s linear infinite; /* Duración de 20 segundos (puedes subirlo a 35s si lo quieres más lento y sutil) */
+}
+
+/* Mantenemos las secciones transparentes para que la grilla pase por detrás de todo de forma continua */
+.work,
+.experience,
+.about,
+.contact {
+    background-color: transparent !important;
 }
