@@ -352,37 +352,41 @@ a,
 
 
 
-/* Asegúrate de que el contenedor tenga position relative y overflow hidden */
+/* ==========================================================
+   GLOW FOLLOW EFFECT
+========================================================== */
+
 .interactive {
-    position: relative;
-    overflow: hidden;
-    /* ... tus otros estilos actuales ... */
+    position: relative; /* Indispensable para que el absolute del brillo se encierre en el elemento */
+    overflow: hidden;   /* Evita que el brillo se desborde fuera de los bordes redondeados */
 }
 
-/* El brillo que sigue al mouse */
 .interactive::before {
     content: "";
     position: absolute;
-    /* Usamos las variables que actualiza JavaScript */
     top: var(--mouse-y, 50%);
     left: var(--mouse-x, 50%);
     transform: translate(-50%, -50%);
     
-    /* Tamaño y forma del brillo (ajústalo a tu gusto) */
-    width: 200px;
-    height: 200px;
+    width: 250px; /* Tamaño del brillo */
+    height: 250px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
     
-    /* Para que no interfiera con los clicks */
-    pointer-events: none;
+    /* Gradiente suave (puedes cambiar blanco por tu variable de acento si prefieres) */
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
     
-    /* Transición suave opcional */
-    transition: opacity 0.3s ease;
+    pointer-events: none; /* Crucial para que no bloquee los clics */
     opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: 1; /* Se asegura de estar en una capa controlada */
 }
 
-/* Muestra el brillo cuando pasas el mouse por encima */
+/* Asegurar que el contenido interno de tu botón/tarjeta esté por encima del brillo */
+.interactive > * {
+    position: relative;
+    z-index: 2;
+}
+
 .interactive:hover::before {
     opacity: 1;
 }
