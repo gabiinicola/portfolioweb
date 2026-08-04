@@ -352,13 +352,9 @@ a,
 
 
 
-/* ==========================================================
-   GLOW FOLLOW EFFECT (Corregido para efecto de luz libre)
-========================================================== */
-
 .interactive {
     position: relative;
-    /* Quitamos el overflow: hidden de la tarjeta para que la luz pueda respirar y salir del recuadro */
+    isolation: isolate; /* <--- Esto crea un mundo aparte para las capas y evita que los fondos internos tapen el brillo */
 }
 
 .interactive::before {
@@ -368,24 +364,15 @@ a,
     left: var(--mouse-x, 50%);
     transform: translate(-50%, -50%);
     
-    /* Hacemos el brillo más grande para que abarque más espacio */
     width: 350px;
     height: 350px;
     border-radius: 50%;
-    
-    /* Un gradiente mucho más suave y difuminado en los bordes */
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 70%);
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
     
     pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s ease;
-    z-index: 0; /* Lo mandamos al fondo absoluto de la tarjeta */
-}
-
-/* Aseguramos que el contenido interno esté siempre por encima del brillo */
-.interactive > * {
-    position: relative;
-    z-index: 2;
+    z-index: -1; /* <--- Directamente detrás de todo */
 }
 
 .interactive:hover::before {
