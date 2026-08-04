@@ -45,11 +45,13 @@
 
     flex-direction:column;
 
+    overflow: visible; /* <--- Permite que los elementos flotantes respiren fuera de los límites de la tarjeta */
+
 }
 
 
 /* ==========================================================
-   HEADER (Corregido para no cortar elementos flotantes)
+   HEADER (Corregido para alinear y no cortar elementos)
 ========================================================== */
 
 .work__header{
@@ -61,6 +63,10 @@
     justify-content:space-between;
 
     margin-bottom:18px;
+
+    width: 325px;       /* Iguala el ancho exacto del video para mantener alineación */
+
+    margin-inline: auto; /* Centra el header perfectamente sobre la tarjeta */
 
     overflow: visible;
 
@@ -105,7 +111,7 @@
 
 
 /* ==========================================================
-   CONTROLS (Corregido con overflow visible y z-index)
+   CONTROLS (Corregido con overflow visible y margen de seguridad)
 ========================================================== */
 
 .work__controls{
@@ -119,6 +125,8 @@
     transition:var(--transition);
 
     overflow: visible;
+
+    margin-right: 2px; /* Margen de respiro para que la flecha derecha no toque el borde */
 
 }
 
@@ -227,6 +235,10 @@
     flex-direction:column;
 
     gap:6px;
+
+    width: 325px;       /* Alineado simétricamente con el ancho del video */
+
+    margin-inline: auto;
 
 }
 
