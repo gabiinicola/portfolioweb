@@ -7,16 +7,9 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     /* ======================================================
-        SELECT ALL INTERACTIVE ELEMENTS
+        GLOBAL GLOW MOUSEMOVE
     ====================================================== */
 
-    const interactiveElements = document.querySelectorAll(".interactive");
-
-   /* ==========================================================
-   GABIEDICION PORTFOLIO - GLOBAL GLOW MOUSEMOVE
-========================================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
     const globalGlow = document.querySelector(".global-glow");
 
     if (globalGlow) {
@@ -37,30 +30,25 @@ document.addEventListener("DOMContentLoaded", () => {
             globalGlow.style.opacity = "0";
         });
     }
-});
 
     /* ======================================================
         BUTTON PRESS EFFECT
     ====================================================== */
 
+    const interactiveElements = document.querySelectorAll(".interactive");
+
     interactiveElements.forEach(element => {
 
         element.addEventListener("mousedown", () => {
-
             element.style.transform = "translateY(-2px) scale(.98)";
-
         });
 
         element.addEventListener("mouseup", () => {
-
             element.style.transform = "";
-
         });
 
         element.addEventListener("mouseleave", () => {
-
             element.style.transform = "";
-
         });
 
     });
