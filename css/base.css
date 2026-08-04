@@ -359,23 +359,33 @@ a,
 
 
 /* ==========================================================
-   GLOBAL GLOW EFFECT (Verde Menta)
+   GLOBAL GLOW EFFECT (Violeta Módulo Reducido)
 ========================================================== */
 
 .global-glow {
     position: fixed;
     top: 0;
     left: 0;
-    width: 500px;
-    height: 500px;
+    width: 380px;
+    height: 380px;
     border-radius: 50%;
     
-    /* Gradiente con el tono verde menta */
-    background: radial-gradient(circle, rgba(70, 240, 160, 0.12) 0%, rgba(70, 240, 160, 0.03) 40%, transparent 70%);
+    /* Gradiente con tono violeta suave */
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(147, 51, 234, 0.04) 45%, transparent 70%);
     
     pointer-events: none;
-    z-index: 999; /* Flota por encima de los fondos de todas las secciones */
+    z-index: 999;
     transform: translate(-50%, -50%);
     transition: opacity 0.3s ease;
     opacity: 0;
+}
+
+
+/* ==========================================================
+   EXPERIENCE CLEANUP
+========================================================== */
+
+.experience__item {
+    background: transparent !important;
+    box-shadow: none !important;
 }
