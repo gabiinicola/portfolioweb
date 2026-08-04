@@ -357,8 +357,8 @@ a,
 ========================================================== */
 
 .interactive {
-    position: relative; /* Indispensable para que el absolute del brillo se encierre en el elemento */
-    overflow: hidden;   /* Evita que el brillo se desborde fuera de los bordes redondeados */
+    position: relative;
+    overflow: hidden;
 }
 
 .interactive::before {
@@ -368,21 +368,19 @@ a,
     left: var(--mouse-x, 50%);
     transform: translate(-50%, -50%);
     
-    width: 250px; /* Tamaño del brillo */
+    width: 250px;
     height: 250px;
     border-radius: 50%;
-   min-height: 80px;
     
-    /* Gradiente suave (puedes cambiar blanco por tu variable de acento si prefieres) */
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 0%, transparent 70%);
+    /* Subimos un poco la opacidad a 0.25 para asegurarnos de que se note */
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
     
-    pointer-events: none; /* Crucial para que no bloquee los clics */
+    pointer-events: none;
     opacity: 0;
     transition: opacity 0.3s ease;
-    z-index: 1; /* Se asegura de estar en una capa controlada */
+    z-index: 1;
 }
 
-/* Asegurar que el contenido interno de tu botón/tarjeta esté por encima del brillo */
 .interactive > * {
     position: relative;
     z-index: 2;
