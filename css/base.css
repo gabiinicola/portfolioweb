@@ -349,3 +349,40 @@ a,
         opacity .35s ease;
 
 }
+
+
+
+/* Asegúrate de que el contenedor tenga position relative y overflow hidden */
+.interactive {
+    position: relative;
+    overflow: hidden;
+    /* ... tus otros estilos actuales ... */
+}
+
+/* El brillo que sigue al mouse */
+.interactive::before {
+    content: "";
+    position: absolute;
+    /* Usamos las variables que actualiza JavaScript */
+    top: var(--mouse-y, 50%);
+    left: var(--mouse-x, 50%);
+    transform: translate(-50%, -50%);
+    
+    /* Tamaño y forma del brillo (ajústalo a tu gusto) */
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+    
+    /* Para que no interfiera con los clicks */
+    pointer-events: none;
+    
+    /* Transición suave opcional */
+    transition: opacity 0.3s ease;
+    opacity: 0;
+}
+
+/* Muestra el brillo cuando pasas el mouse por encima */
+.interactive:hover::before {
+    opacity: 1;
+}
