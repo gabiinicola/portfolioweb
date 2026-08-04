@@ -36,7 +36,7 @@
 
 
 /* ==========================================================
-   CARD
+   CARD (Unificada y limpia)
 ========================================================== */
 
 .work__card{
@@ -46,6 +46,10 @@
     flex-direction:column;
 
     overflow: visible;
+
+    opacity: 1;
+
+    transform: none;
 
 }
 
@@ -111,7 +115,7 @@
 
 
 /* ==========================================================
-   CONTROLS (Fijo, sin movimiento para evitar cortes)
+   CONTROLS (Fijo, sin movimiento)
 ========================================================== */
 
 .work__controls{
@@ -168,10 +172,8 @@
 
 .work__button:hover{
 
-    transform: none; 
-
+    transform: none !important; 
     border-color: var(--color-accent);
-
     color: var(--color-accent); 
 
 }
@@ -257,23 +259,6 @@
     font-size:.92rem;
 
     color:var(--color-text-secondary);
-
-}
-
-
-/* ==========================================================
-   ANIMATION READY
-========================================================== */
-
-.work__card{
-
-    display:flex;
-
-    flex-direction:column;
-
-    opacity:1;
-
-    transform:none;
 
 }
 
