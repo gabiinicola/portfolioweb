@@ -352,27 +352,20 @@ a,
 
 
 
-/* ==========================================================
-   BRILLO GLOBAL EN TODA LA PÁGINA
-========================================================== */
-
 .global-glow {
     position: fixed;
     top: 0;
     left: 0;
-    width: 500px; /* Tamaño grande para que ilumine amplio */
+    width: 500px;
     height: 500px;
     border-radius: 50%;
     
-    /* Un gradiente difuminado que se funde con el fondo oscuro */
-    background: radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 70%);
+    /* Ejemplo con un tono azulado/celeste suave */
+    background: radial-gradient(circle, rgba(0, 150, 255, 0.12) 0%, rgba(0, 150, 255, 0.03) 40%, transparent 70%);
     
-    /* Propiedades clave para que no moleste ni bloquee clics */
     pointer-events: none;
-    z-index: -1; /* Se coloca detrás de todo el contenido de la web */
-    transform: translate(-50%, -50%); /* Centra el brillo exactamente en la punta del cursor */
-    
-    /* Transición suave para que el movimiento sea fluido */
+    z-index: 1;
+    transform: translate(-50%, -50%);
     transition: opacity 0.3s ease;
-    opacity: 0; /* Arranca oculto y aparece al mover el mouse */
+    opacity: 0;
 }
