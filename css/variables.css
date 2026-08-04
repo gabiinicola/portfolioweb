@@ -6,270 +6,398 @@
 
 
 /* ==========================================================
-   FUENTES
+   RESET
 ========================================================== */
 
-@font-face {
-    font-family: "Neue Montreal";
-    src: url("../assets/fonts/NeueMontreal-Regular.otf") format("opentype");
-    font-weight: 400;
-    font-style: normal;
-}
+*,
+*::before,
+*::after{
 
-@font-face {
-    font-family: "Neue Montreal";
-    src: url("../assets/fonts/NeueMontreal-Medium.otf") format("opentype");
-    font-weight: 500;
-    font-style: normal;
-}
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 
-@font-face {
-    font-family: "Neue Montreal";
-    src: url("../assets/fonts/NeueMontreal-Bold.otf") format("opentype");
-    font-weight: 700;
-    font-style: normal;
 }
 
 
 /* ==========================================================
-   TEMA CLARO
+   HTML
 ========================================================== */
 
-:root{
+html{
 
-    /* ======================================================
-       COLORES
-    ====================================================== */
+    scroll-behavior:smooth;
 
-    --color-bg:#FAFAF8;
+    -webkit-font-smoothing:antialiased;
 
-    --color-surface:rgba(255,255,255,.68);
+    -moz-osx-font-smoothing:grayscale;
 
-    --color-surface-solid:#FFFFFF;
+}
 
-    --color-text:#111111;
 
-    --color-text-secondary:#707070;
+/* ==========================================================
+   BODY
+========================================================== */
 
-    --color-border:rgba(17,17,17,.08);
+body{
 
-    --color-accent:#63D48B;
+    background:var(--color-bg);
 
-    --color-accent-hover:#58C680;
+    color:var(--color-text);
 
-    --color-white:#FFFFFF;
+    font-family:var(--font-primary);
 
-    --color-black:#111111;
+    font-size:var(--font-size-md);
 
+    font-weight:var(--weight-regular);
+
+    line-height:var(--line-normal);
+
+    letter-spacing:var(--tracking-normal);
+
+    overflow-x:hidden;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+
+}
+
+
+/* ==========================================================
+   MAIN
+========================================================== */
+
+main{
+
+    width:100%;
+
+}
+
+
+/* ==========================================================
+   SECTIONS
+========================================================== */
+
+section{
+
+    width:100%;
+
+    position:relative;
+
+}
+
+/* Protege el contenido interno de las secciones para que esté sobre el brillo */
+section > .container {
+    position: relative;
+    z-index: 2;
+    isolation: isolate;
+}
+
+
+/* ==========================================================
+   CONTENEDORES
+========================================================== */
+
+.container{
+
+    width:min(var(--container),92%);
+
+    margin-inline:auto;
+
+}
+
+.container--small{
+
+    width:min(var(--container-small),92%);
+
+    margin-inline:auto;
+
+}
+
+
+/* ==========================================================
+   TIPOGRAFÍA
+========================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+
+    font-weight:var(--weight-medium);
+
+    line-height:var(--line-tight);
+
+    letter-spacing:var(--tracking-tight);
+
+}
+
+p{
+
+    color:var(--color-text-secondary);
+
+}
+
+
+/* ==========================================================
+   LINKS
+========================================================== */
+
+a{
+
+    color:inherit;
+
+    text-decoration:none;
+
+}
+
+
+/* ==========================================================
+   LISTAS
+========================================================== */
+
+ul,
+ol{
+
+    list-style:none;
+
+}
+
+
+/* ==========================================================
+   IMÁGENES
+========================================================== */
+
+img,
+picture,
+video{
+
+    display:block;
+
+    max-width:100%;
+
+}
+
+
+/* ==========================================================
+   FORMULARIOS
+========================================================== */
+
+button,
+input,
+textarea,
+select{
+
+    font:inherit;
+
+    color:inherit;
+
+}
+
+button{
+
+    background:none;
+
+    border:none;
+
+    cursor:pointer;
+
+}
+
+input,
+textarea{
+
+    border:none;
+
+    outline:none;
+
+    background:none;
+
+}
+
+
+/* ==========================================================
+   SVG
+========================================================== */
+
+svg{
+
+    display:block;
+
+}
+
+
+/* ==========================================================
+   SELECCIÓN
+========================================================== */
+
+::selection{
+
+    background:var(--color-accent);
+
+    color:#ffffff;
+
+}
+
+
+/* ==========================================================
+   SCROLLBAR
+========================================================== */
+
+::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:rgba(120,120,120,.25);
+
+    border-radius:999px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:rgba(120,120,120,.45);
+
+}
+
+
+/* ==========================================================
+   FOCUS
+========================================================== */
+
+:focus-visible{
+
+    outline:2px solid var(--color-accent);
+
+    outline-offset:4px;
+
+}
+
+
+/* ==========================================================
+   UTILIDADES
+========================================================== */
+
+.hidden{
+
+    display:none !important;
+
+}
+
+.no-scroll{
+
+    overflow:hidden;
+
+}
+
+.text-center{
+
+    text-align:center;
+
+}
+
+
+/* ==========================================================
+   ESPACIADO ENTRE SECCIONES
+
+   Se podrá modificar individualmente
+   cuando empecemos cada sección.
+========================================================== */
+
+.hero,
+.work,
+.experience,
+.about,
+.contact{
+
+    padding-block:var(--section-padding);
+
+}
+
+
+/* ==========================================================
+   THEME TRANSITIONS
+========================================================== */
+
+body,
+section,
+header,
+nav,
+footer,
+article,
+button,
+input,
+textarea,
+a,
+.work__card,
+.work__video,
+.work__tiktok,
+.hero__glass,
+.hero__badge{
+
+    transition:
+        background-color .35s ease,
+        color .35s ease,
+        border-color .35s ease,
+        box-shadow .35s ease,
+        opacity .35s ease;
+
+}
+
+
+/* ==========================================================
+   GLOBAL GLOW EFFECT (Violeta Módulo Reducido)
+========================================================== */
+
+.global-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 380px;
+    height: 380px;
+    border-radius: 50%;
     
-
-
-    /* ======================================================
-       TIPOGRAFÍA
-    ====================================================== */
-
-    --font-primary:"Neue Montreal",sans-serif;
-
-    --font-size-xs:.75rem;
-    --font-size-sm:.875rem;
-    --font-size-md:1rem;
-    --font-size-lg:1.125rem;
-    --font-size-xl:1.5rem;
-    --font-size-2xl:2rem;
-    --font-size-3xl:3rem;
-    --font-size-4xl:4rem;
-
-    --font-size-hero:clamp(3.8rem,8vw,7rem);
-
-    --weight-regular:400;
-    --weight-medium:500;
-    --weight-bold:700;
-
-    --line-tight:.95;
-    --line-normal:1.45;
-    --line-loose:1.7;
-
-    --tracking-tight:-.05em;
-    --tracking-normal:-.025em;
-    --tracking-wide:.08em;
-
-
-    /* ======================================================
-       ESPACIADOS
-    ====================================================== */
-
-    --space-0:0;
-
-    --space-1:4px;
-    --space-2:8px;
-    --space-3:12px;
-    --space-4:16px;
-    --space-5:24px;
-    --space-6:32px;
-    --space-7:48px;
-    --space-8:64px;
-    --space-9:96px;
-    --space-10:128px;
-    --space-11:160px;
-
-
-    /* ======================================================
-       LAYOUT
-    ====================================================== */
-
-    --container:1280px;
-
-    --container-small:960px;
-
-    --section-padding:160px;
-
-
-    /* ======================================================
-       NAVBAR
-    ====================================================== */
-
-    --navbar-width:92%;
-
-    --navbar-max-width:1280px;
-
-    --navbar-height:74px;
-
-
-    /* ======================================================
-       BORDES
-    ====================================================== */
-
-    --border:1px solid var(--color-border);
-
-    --radius-xs:6px;
-    --radius-sm:10px;
-    --radius-md:16px;
-    --radius-lg:24px;
-    --radius-xl:36px;
-    --radius-full:999px;
-
-
-    /* ======================================================
-       GLASS
-    ====================================================== */
-
-    --glass-blur:22px;
-
-
-    /* ======================================================
-       SOMBRAS
-    ====================================================== */
-
-    --shadow-xs:
-        0 2px 8px rgba(0,0,0,.03);
-
-    --shadow-sm:
-        0 8px 20px rgba(0,0,0,.04);
-
-    --shadow-md:
-        0 12px 35px rgba(0,0,0,.06);
-
-    --shadow-lg:
-        0 24px 60px rgba(0,0,0,.08);
-
-
-    /* ======================================================
-       TRANSICIONES
-    ====================================================== */
-
-    --ease:cubic-bezier(.22,.61,.36,1);
-
-    --transition-fast:.2s var(--ease);
-
-    --transition:.3s var(--ease);
-
-    --transition-slow:.5s var(--ease);
-
-
-    /* ======================================================
-       Z INDEX
-    ====================================================== */
-
-    --z-navbar:1000;
-
-    --z-overlay:1500;
-
-    --z-modal:2000;
-
-    --z-loader:3000;
-
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(147, 51, 234, 0.04) 45%, transparent 70%);
+    
+    pointer-events: none;
+    z-index: 999;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.3s ease;
+    opacity: 0;
 }
 
 
 /* ==========================================================
-   MODO OSCURO
+   EXPERIENCE CLEANUP
 ========================================================== */
 
-[data-theme="dark"]{
-
-    --color-bg:#0F1011;
-
-    --color-surface:rgba(18,18,18,.70);
-
-    --color-surface-solid:#171717;
-
-    --color-text:#F5F5F5;
-
-    --color-text-secondary:#A9A9A9;
-
-    --color-border:rgba(255,255,255,.08);
-
-    --color-accent:#63D48B;
-
-    --color-accent-hover:#79E49D;
-    --color-card:#171B22;
-
---color-card-hover:#1F2530;
-
-    --shadow-xs:
-        0 2px 8px rgba(0,0,0,.25);
-
-    --shadow-sm:
-        0 8px 20px rgba(0,0,0,.30);
-
-    --shadow-md:
-        0 12px 35px rgba(0,0,0,.40);
-
-    --shadow-lg:
-        0 24px 60px rgba(0,0,0,.50);
-
+.experience__item {
+    background: transparent !important;
+    box-shadow: none !important;
 }
 
-/* ======================================================
-   DARK MODE
-====================================================== */
-
-body.dark{
-
-    --color-bg:#0F1115;
-
-    --color-surface:rgba(20,24,31,.72);
-
-    --color-surface-solid:#171B22;
-
-    --color-text:#F5F7FA;
-
-    --color-text-secondary:#A5ACB8;
-
-    --color-border:rgba(255,255,255,.08);
-
-    --color-accent:#6EE7A2;
-
-    --color-accent-hover:#5FD892;
-
-}
 
 /* ==========================================================
-   BREAKPOINTS
-
-   Mobile  : 576px
-   Tablet  : 768px
-   Laptop  : 1024px
-   Desktop : 1280px
-
+   BACKGROUND GRID PATTERN (Adaptativo mediante Variables)
 ========================================================== */
+
+body {
+    background-image: 
+        linear-gradient(to right, var(--color-border) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--color-border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-position: center top;
+}
