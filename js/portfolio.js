@@ -29,9 +29,10 @@ function embedUrl(item){
 }
 function renderPage(){
  const start=page*pageSize;
- grid.innerHTML=videoProjects.slice(start,start+pageSize).map(item=>
-  '<article class="work__item"><div class="work__media"><span class="work__views">'+item.display+' views</span><iframe loading="lazy" src="'+embedUrl(item)+'" title="Video de '+item.platform+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div><div class="work__item-footer"><span class="work__platform">'+item.platform+'</span><a class="work__open" href="'+item.url+'" target="_blank" rel="noopener noreferrer">Ver publicación ↗</a></div></article>'
- ).join("");
+ grid.innerHTML=videoProjects.slice(start,start+pageSize).map((item,index)=>{
+  const number=String(start+index+1).padStart(2,"0");
+  return '<article class="work__item"><a class="work__card" href="'+item.url+'" target="_blank" rel="noopener noreferrer" aria-label="Abrir video de '+item.platform+' con '+item.display+' visualizaciones"><div class="work__poster work__poster--'+item.platform.toLowerCase()+'"><span class="work__views">'+item.display+' views</span><span class="work__poster-index">'+number+'</span><span class="work__play" aria-hidden="true">▶</span><span class="work__poster-platform">'+item.platform+'</span><span class="work__poster-hint">VER VIDEO ↗</span></div></a><div class="work__item-footer"><span class="work__platform">'+item.platform+'</span><a class="work__open" href="'+item.url+'" target="_blank" rel="noopener noreferrer">Ver publicación ↗</a></div></article>';
+ }).join("");
  document.getElementById("page-label").textContent=String(start+1).padStart(2,"0")+" — "+String(Math.min(start+pageSize,videoProjects.length)).padStart(2,"0");
  document.getElementById("videos-prev").disabled=page===0;
  document.getElementById("videos-next").disabled=start+pageSize>=videoProjects.length;
