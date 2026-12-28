@@ -1,1049 +1,140 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light">
-
-<!-- ======================================================
-    GABIEDICION PORTFOLIO
-    Version 0.5
-    File: index.html
-======================================================= -->
-
-    <head>
-<!-- ================= META ================= -->
-
-<meta charset="UTF-8">
-
-<meta
-    name="viewport"
-    content="width=device-width, initial-scale=1.0"
->
-
-<meta
-    name="description"
-    content="Portfolio de gabi. Edición de video y motion design."
->
-
-<meta
-    name="author"
-    content="gabi"
->
-
-<!-- ================= SOCIAL PREVIEW ================= -->
-
-<meta
-    property="og:type"
-    content="website"
->
-
-<meta
-    property="og:title"
-    content="gabi | Portfolio"
->
-
-<meta
-    property="og:description"
-    content="Portfolio de gabi. Edición de video y motion design."
->
-
-<meta
-    property="og:url"
-    content="https://portfolioweb-dusky-rho.vercel.app/"
->
-
-<meta
-    property="og:image"
-    content="https://portfolioweb-dusky-rho.vercel.app/assets/preview.jpg"
->
-
-<meta
-    property="og:image:width"
-    content="1200"
->
-
-<meta
-    property="og:image:height"
-    content="630"
->
-
-<meta
-    property="og:image:alt"
-    content="gabi | Portfolio de Editor de Video"
->
-
-<!-- ================= TWITTER / X ================= -->
-
-<meta
-    name="twitter:card"
-    content="summary_large_image"
->
-
-<meta
-    name="twitter:title"
-    content="gabi | Portfolio"
->
-
-<meta
-    name="twitter:description"
-    content="Portfolio de gabi. Edición de video y motion design."
->
-
-<meta
-    name="twitter:image"
-    content="https://portfolioweb-dusky-rho.vercel.app/assets/preview.jpg"
->
-
-<meta
-    name="theme-color"
-    content="#FAFAF8"
->
-
-<title>
-
-    gabi | Portfolio
-
-</title>
-
-<!-- ================= FAVICON ================= -->
-
-<link
-    rel="icon"
-    href="assets/favicon/favicon.ico"
->
-
-<!-- ================= CSS ================= -->
-
-<link
-    rel="stylesheet"
-    href="css/variables.css"
->
-
-<link
-    rel="stylesheet"
-    href="css/base.css"
->
-
-<link
-    rel="stylesheet"
-    href="css/components/navbar.css"
->
-
-<link
-    rel="stylesheet"
-    href="css/sections/hero.css"
->
-
-<link
-    rel="stylesheet"
-    href="css/sections/work.css"
->
-
-<link
-    rel="stylesheet"
-    href="css/sections/experience.css"
->
-
-<link
-    rel="stylesheet"
-    href="css/sections/about.css"
->
-
-<link
-    rel="stylesheet"
-    href="css/sections/contact.css"
->
-
-<link
-    rel="stylesheet"
-    href="css/animations.css"
->
-
-<link
-    rel="stylesheet"
-    href="css/effects/interactive.css"
->
-
-<link
-    rel="stylesheet"
-    href="css/responsive.css"
->
-
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="gabi — edición de video y motion design para creadores de contenido. Más de 100 millones de visualizaciones acumuladas.">
+  <meta name="author" content="gabi">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="gabi | Video editor & motion designer">
+  <meta property="og:description" content="Edición de video y motion design para creadores de contenido.">
+  <meta property="og:url" content="https://portfolioweb-dusky-rho.vercel.app/">
+  <meta property="og:image" content="https://portfolioweb-dusky-rho.vercel.app/assets/preview.jpg">
+  <meta name="theme-color" content="#FAFAF8">
+  <title>gabi | Portfolio</title>
+  <link rel="icon" href="assets/favicon/favicon.ico">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/sections/hero.css">
+  <link rel="stylesheet" href="css/sections/work.css">
+  <link rel="stylesheet" href="css/sections/experience.css">
+  <link rel="stylesheet" href="css/sections/about.css">
+  <link rel="stylesheet" href="css/sections/contact.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/effects/interactive.css">
+  <link rel="stylesheet" href="css/responsive.css">
 </head>
-
 <body>
-
-    <div class="global-glow"></div>
-
-<!-- ======================================================
-    NAVBAR
-====================================================== -->
-
-<header class="navbar">
-
+  <div class="global-glow" aria-hidden="true"></div>
+  <header class="navbar">
     <nav class="navbar__container">
-
-        <!-- Logo -->
-
-        <a
-            href="#hero"
-            class="navbar__logo interactive"
-            aria-label="Inicio"
-        >
-
-            gabi
-
-        </a>
-
-        <!-- Menú -->
-
-        <ul class="navbar__menu">
-
-            <li class="navbar__item">
-
-                <a
-                    href="#work"
-                    class="navbar__link"
-                >
-
-                    Trabajos
-
-                </a>
-
-            </li>
-
-            <li class="navbar__item">
-
-                <a
-                    href="#experience"
-                    class="navbar__link"
-                >
-
-                    Experiencia
-
-                </a>
-
-            </li>
-
-            <li class="navbar__item">
-
-                <a
-                    href="#about"
-                    class="navbar__link"
-                >
-
-                    Sobre mí
-
-                </a>
-
-            </li>
-
-            <li class="navbar__item">
-
-                <a
-                    href="#contact"
-                    class="navbar__link"
-                >
-
-                    Contacto
-
-                </a>
-
-            </li>
-
-        </ul>
-
-        <!-- Actions -->
-
-        <div class="navbar__actions">
-
-            <!-- Idioma -->
-
-            <div class="toggle toggle--language">
-
-                <button
-                    class="toggle__button toggle__button--active interactive"
-                    aria-label="Español"
-                >
-
-                    ES
-
-                </button>
-
-                <button
-                    class="toggle__button interactive"
-                    aria-label="English"
-                >
-
-                    EN
-
-                </button>
-
-            </div>
-
-            <!-- Tema -->
-
-     <div class="toggle toggle--theme">
-
-    <button
-        id="theme-light"
-        class="toggle__button toggle__button--active interactive"
-        aria-label="Modo claro"
-    >
-
-        ☀
-
-    </button>
-
-    <button
-        id="theme-dark"
-        class="toggle__button interactive"
-        aria-label="Modo oscuro"
-    >
-
-        ☾
-
-    </button>
-
-</div>
-
+      <a href="#hero" class="navbar__logo interactive" aria-label="Inicio">gabi</a>
+      <ul class="navbar__menu">
+        <li class="navbar__item"><a href="#work" class="navbar__link">Trabajos</a></li>
+        <li class="navbar__item"><a href="#process" class="navbar__link">Cómo trabajamos</a></li>
+        <li class="navbar__item"><a href="#contact" class="navbar__link">Contacto</a></li>
+      </ul>
+      <div class="navbar__actions">
+        <a class="navbar__link" href="#contact">Hablemos ↗</a>
+      </div>
     </nav>
+  </header>
 
-</header>
-
-<!-- ======================================================
-    MAIN
-====================================================== -->
-
-<main>
-
-<!-- ======================================================
-    HERO
-====================================================== -->
-
-<section id="hero" class="hero">
-    <div class="container">
+  <main>
+    <section id="hero" class="hero">
+      <div class="container">
         <div class="hero__content">
-            <h1 class="hero__title">gabi</h1>
-
-            <p class="hero__experience">+3 años de experiencia como editor de video y motion designer para creadores de contenido</p>
-
-            <div class="hero__impact">
-                <span class="hero__impact-number">+100 millones</span>
-                <span class="hero__impact-label">de visualizaciones en total</span>
-            </div>
-
-            <div class="hero__tools" aria-label="Herramientas de edición">
-                <div class="hero__tool hero__tool--ae" title="Adobe After Effects" aria-label="Adobe After Effects">
-                    <img src="assets/icons/svgae.svg" alt="After Effects">
-                </div>
-                <div class="hero__tool hero__tool--pr" title="Adobe Premiere Pro" aria-label="Adobe Premiere Pro">
-                    <img src="assets/icons/svgpr.svg" alt="Premiere Pro">
-                </div>
-                <div class="hero__tool hero__tool--ps" title="Adobe Photoshop" aria-label="Adobe Photoshop">
-                    <span>Ps</span>
-                </div>
-            </div>
-
-            <a href="#work" class="hero__cta interactive">
-                <span>Ver trabajos</span>
-                <span class="hero__arrow" aria-hidden="true">↓</span>
-            </a>
+          <h1 class="hero__title">gabi</h1>
+          <p class="hero__experience">+3 años de experiencia como editor de video y motion designer para creadores de contenido</p>
+          <div class="hero__impact">
+            <span class="hero__impact-number">+100 millones</span>
+            <span class="hero__impact-label">de visualizaciones en total</span>
+          </div>
+          <div class="hero__tools" aria-label="Herramientas de edición">
+            <div class="hero__tool hero__tool--ae" title="Adobe After Effects"><img src="assets/icons/svgae.svg" alt="After Effects"></div>
+            <div class="hero__tool hero__tool--pr" title="Adobe Premiere Pro"><img src="assets/icons/svgpr.svg" alt="Premiere Pro"></div>
+            <div class="hero__tool hero__tool--ps" title="Adobe Photoshop"><span>Ps</span></div>
+          </div>
+          <a href="#work" class="hero__cta interactive"><span>Ver trabajos</span><span class="hero__arrow" aria-hidden="true">↓</span></a>
         </div>
-    </div>
-</section>
-
-<!-- ======================================================
-    WORK
-====================================================== -->
-
-<section
-    id="work"
-    class="work"
->
-
-    <div class="container">
-
-        <div class="work__grid">
-
-            <!-- ==========================================
-                REELS
-            =========================================== -->
-
-            <article
-                class="work__card interactive"
-                data-category="reels"
-            >
-
-                <div class="work__header">
-
-                    <div class="work__category">
-
-                        <span class="work__number">
-
-                            01
-
-                        </span>
-
-                        <h3 class="work__title">
-
-                            Reels
-
-                        </h3>
-
-                    </div>
-
-                    <div class="work__controls">
-
-                        <button
-                            class="work__button interactive"
-                            data-category="reels"
-                            data-direction="prev"
-                            aria-label="Proyecto anterior"
-                        >
-
-                            ←
-
-                        </button>
-
-                        <button
-                            class="work__button interactive"
-                            data-category="reels"
-                            data-direction="next"
-                            aria-label="Proyecto siguiente"
-                        >
-
-                            →
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <div class="work__video">
-
-                    <video
-                        autoplay
-                        muted
-                        loop
-                        playsinline
-                        preload="auto"
-                    ></video>
-                    
-                    <div class="work__hint">
-
-    🔊 Click para activar sonido
-
-</div>
-                    
-                    
-
-                    <div class="work__overlay">
-
-                        
-
-                    </div>
-                    
-
-                </div>
-
-                <div class="work__info">
-
-                    <h4 class="work__client">
-
-                        Ejemplos de Reels
-
-                    </h4>
-
-                    <p class="work__meta">
-
-                        2026
-
-                    </p>
-
-                </div>
-
-            </article>
-
-
-
-            <!-- ==========================================
-                MOTION
-            =========================================== -->
-
-            <article
-                class="work__card interactive"
-                data-category="motion"
-            >
-
-                <div class="work__header">
-
-                    <div class="work__category">
-
-                        <span class="work__number">
-
-                            02
-
-                        </span>
-
-                        <h3 class="work__title">
-
-                            Motion
-
-                        </h3>
-
-                    </div>
-
-                    <div class="work__controls">
-
-                        <button
-                            class="work__button interactive"
-                            data-category="motion"
-                            data-direction="prev"
-                            aria-label="Proyecto anterior"
-                        >
-
-                            ←
-
-                        </button>
-
-                        <button
-                            class="work__button interactive"
-                            data-category="motion"
-                            data-direction="next"
-                            aria-label="Proyecto siguiente"
-                        >
-
-                            →
-
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <div class="work__video">
-
-                    <video
-                        autoplay
-                        muted
-                        loop
-                        playsinline
-                        preload="auto"
-                    ></video>
-
-                    <div class="work__hint">
-
-    🔊 Click para activar sonido
-
-</div>
-
-                    <div class="work__overlay">
-
-                        
-
-                    </div>
-
-                </div>
-
-                <div class="work__info">
-
-                    <h4 class="work__client">
-
-                        Motion Graphics
-
-                    </h4>
-
-                    <p class="work__meta">
-
-                        After Effects
-
-                    </p>
-
-                </div>
-
-            </article>
-
-            <!-- ==========================================
-    RESULTADOS
-========================================== -->
-
-<article
-    class="work__card interactive"
-    data-category="viral"
->
-
-    <div class="work__header">
-
-        <div class="work__category">
-
-            <span class="work__number">
-
-                03
-
-            </span>
-
-            <h3 class="work__title">
-
-                Resultados
-
-            </h3>
-
+      </div>
+    </section>
+
+    <section id="work" class="work">
+      <div class="container">
+        <div class="work__intro">
+          <p class="section-kicker">SELECCIÓN DE PROYECTOS</p>
+          <div class="work__heading-row">
+            <h2 class="work__heading">Trabajos<span> destacados.</span></h2>
+            <p class="work__description">Una selección de videos editados para creadores de contenido. Cada pieza enlaza a su publicación original.</p>
+          </div>
         </div>
-
-        <div class="work__controls">
-
-            <button
-                class="work__button interactive"
-                data-category="viral"
-                data-direction="prev"
-                aria-label="TikTok anterior"
-            >
-
-                ←
-
-            </button>
-
-            <button
-                class="work__button interactive"
-                data-category="viral"
-                data-direction="next"
-                aria-label="TikTok siguiente"
-            >
-
-                →
-
-            </button>
-
+        <div class="work__toolbar">
+          <span class="work__count"><strong>16</strong> publicaciones</span>
+          <span class="work__total">11,84 M de reproducciones en esta selección*</span>
         </div>
-
-    </div>
-
-    <div class="work__tiktok">
-
-        <div class="tiktok-slide active">
-
-           <iframe
-    src="https://www.tiktok.com/player/v1/7635343919722614034"
-    style="width:100%; height:740px; border:none;"
-    allow="fullscreen"
-    title="TikTok"
-></iframe>
-
+        <div class="work__grid" id="video-grid" aria-live="polite"></div>
+        <div class="work__pagination">
+          <span class="work__page-label" id="page-label">01 — 04</span>
+          <div class="work__controls">
+            <button class="work__button" id="videos-prev" type="button" aria-label="Ver videos anteriores" disabled>←</button>
+            <button class="work__button" id="videos-next" type="button" aria-label="Ver videos siguientes">→</button>
+          </div>
         </div>
+        <p class="work__footnote">*Visualizaciones informadas para cada publicación al momento de armar este portfolio. Las cifras pueden cambiar con el tiempo.</p>
+      </div>
+    </section>
 
-        <div class="tiktok-slide">
-
-           <iframe
-    src="https://www.tiktok.com/player/v1/7578943813582884107"
-    style="width:100%; height:740px; border:none;"
-    allow="fullscreen"
-    title="TikTok"
-></iframe>
-
-               
-
-           
-
+    <section id="process" class="process">
+      <div class="container">
+        <div class="process__intro">
+          <p class="section-kicker">FORMA DE TRABAJO</p>
+          <h2 class="process__heading">Claro desde el<br><span>primer día.</span></h2>
+          <p class="process__lead">Para que el proyecto avance bien, estas son las condiciones y etapas que acordamos antes de empezar.</p>
         </div>
-
-    </div>
-
-    <div class="work__info">
-
-        <h4 class="work__client">
-
-            TikTok
-
-        </h4>
-
-        <p class="work__meta">
-
-            1.3M y 600K de Visualizaciones Reales
-
-        </p>
-
-    </div>
-
-</article>
+        <div class="process__grid">
+          <article class="process__card">
+            <span class="process__number">01 / PAGOS</span>
+            <h3>Una forma simple de trabajar.</h3>
+            <p>El pago se divide en dos partes:</p>
+            <ul><li><strong>50%</strong> para comenzar el proyecto.</li><li><strong>50%</strong> al finalizar, antes de entregar los archivos finales.</li></ul>
+          </article>
+          <article class="process__card">
+            <span class="process__number">02 / PLAZOS</span>
+            <h3>Organización y tiempos.</h3>
+            <p>Los tiempos de entrega se definen según el formato, la cantidad de piezas y la complejidad de cada proyecto.</p>
+            <p>El plazo comienza cuando recibo todo el material necesario. Los cambios y revisiones pueden modificar la fecha acordada.</p>
+          </article>
+          <article class="process__card">
+            <span class="process__number">03 / PRODUCCIÓN Y ENTREGA</span>
+            <h3>Un proceso claro.</h3>
+            <p>Definimos el estilo y el alcance antes de editar. Durante el proceso coordinamos las revisiones incluidas y, una vez aprobado el trabajo y completado el pago, entrego los archivos finales acordados.</p>
+            <p>Los cambios que excedan lo acordado inicialmente pueden tener un costo adicional.</p>
+            <small>La edición no garantiza visualizaciones, viralidad ni cifras específicas. El rendimiento también depende del contenido, la audiencia, la publicación y la plataforma.</small>
+          </article>
         </div>
+      </div>
+    </section>
 
-    </div>
-
-</section>
-
-<!-- ======================================================
-    EXPERIENCE
-====================================================== -->
-
-<section
-    id="experience"
-    class="experience"
->
-
-    <div class="container">
-
-   <!-- EXPERIENCE ITEM 1 -->
-<article class="experience__item interactive">
-    <div class="experience__year">
-        2025 — Actualidad
-        <img src="Fabri.jpg" alt="" class="imagenexp">
-        <b></b>
-        Fabri Lemus
-        <b></b>
-        <a href="">+3,6M. en IG</a>
-        <b></b>
-        <a href="">+1M en Youtube</a>
-    </div>
-
-    <div class="experience__content">
-        <h2 class="experience__company">
-            Edicion de Reels para Fabri Lemus
-        </h2>
-        <p class="experience__role">
-            Editor de Video/Motion Designer
-        </p>
-        <p class="experience__description">
-            Edición de contenido de 4 videos diarios distribuidos en 4 plataformas (Instagram, Facebook, Tiktok, Youtube)
-        </p>
-        <div class="experience__stats">
-            <div class="experience__stat">
-                <span class="experience__number">
-                    +40M
-                </span>
-                <span class="experience__label">
-                    Visualizaciones
-                </span>
-            </div>
-        </div>
-    </div>
-</article>
-
-<!-- EXPERIENCE ITEM 2 -->
-<article class="experience__item interactive">
-    <div class="experience__year">
-        2025 — 2026
-        <img src="Tino.jpg" alt="" class="imagenexp">
-        <b></b>
-        Tino Mossu
-        <b></b>
-        +500k en IG
-        +230K en Youtube
-    </div>
-
-    <div class="experience__content">
-        <h2 class="experience__company">
-            Tino Mossu
-        </h2>
-        <p class="experience__role">
-            Editor de Video
-        </p>
-        <p class="experience__description">
-            Producción y edición de 10 reels diarios para redes sociales, manteniendo una estética consistente y un flujo de trabajo de alta velocidad.
-        </p>
-        <div class="experience__stats">
-            <div class="experience__stat">
-                <span class="experience__number">
-                    +20M
-                </span>
-                <span class="experience__label">
-                    Visualizaciones
-                </span>
-            </div>
-        </div>
-    </div>
-</article>
-
-<!-- EXPERIENCE ITEM 3 -->
-<article class="experience__item interactive">
-    <div class="experience__year">
-        Febrero 2022 - Diciembre 2025
-        <img src="unl.jpg" alt="" class="imagenexp">
-        <b></b>
-        UNL - FICH
-    </div>
-
-    <div class="experience__content">
-        <h2 class="experience__company">
-            Universidad Nacional del Litoral
-        </h2>
-        <p class="experience__role">
-            Tecnicatura Universitaria en Informática - UNL FICH
-        </p>
-        <p class="experience__description">
-            Formación orientada al desarrollo de software, resolución de problemas, lógica y herramientas tecnológicas, que hoy complementan mi trabajo como editor y motion designer.
-        </p>
-    </div>
-</article>
-
-</div>
-
-</section>
-
-<!-- ======================================================
-    ABOUT
-====================================================== -->
-
-<section
-    id="about"
-    class="about"
->
-
-    <div class="container">
-
-        <div class="about__content">
-
-            <!-- ==========================================
-                LEFT
-            =========================================== -->
-
-            <div>
-
-                <h2 class="about__title">
-
-                    Sobre mí
-
-                </h2>
-
-                <div class="about__description">
-
-                    <p>
-
-                        Editor de Video & Motion Designer especializado en contenido para redes sociales.
-
-                    </p>
-
-                    <p>
-
-                        Hola! soy Gabi, me enfoco en entregarle a mis clientes el material deseado en tiempo y forma manteniendo los estilos que se solicitan, tanto en Videos Cortos para Redes Sociales como para Videos Largos mas enfocados al formato de Youtube
-
-                    </p>
-
-                </div>
-
-                <div class="about__education">
-
-                    <span class="about__education-title">
-
-                        Educación
-
-                    </span>
-
-                    <h3 class="about__education-degree">
-
-                        Técnico Universitario en Informática
-
-                    </h3>
-
-                    <p class="about__education-school">
-
-                        Universidad Nacional del Litoral<br>
-                        Graduado en diciembre de 2025
-
-                    </p>
-
-                </div>
-
-            </div>
-
-            <!-- ==========================================
-                RIGHT
-            =========================================== -->
-
-            <div class="about__right-column">
-
-                <div class="about__skill interactive">
-                    <img
-                        src="assets/icons/svgpr.svg"
-                        alt="Adobe Premiere Pro"
-                        class="about__skill-icon"
-                    >
-
-                    <span class="about__skill-name">
-                        Adobe Premiere Pro
-                    </span>
-
-                    <span class="about__skill-level">
-                        Avanzado
-                    </span>
-
-                    <div class="about__skill-dots">
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span></span>
-                    </div>
-                </div>
-
-                <div class="about__skill interactive">
-                    <img
-                        src="assets/icons/svgae.svg"
-                        alt="Adobe After Effects"
-                        class="about__skill-icon"
-                    >
-
-                    <span class="about__skill-name">
-                        After Effects
-                    </span>
-
-                    <span class="about__skill-level">
-                        Intermedio
-                    </span>
-
-                    <span class="about__skill-level"></span>
-
-                    <div class="about__skill-dots">
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span class="active"></span>
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                </div>
-
-                <div class="about__group">
-                    <span class="about__group-title">
-                        Enfoque
-                    </span>
-
-                    <div class="about__focus">
-                        <span>
-                            Creadores de contenido
-                        </span>
-                        <span>
-                            Marcas
-                        </span>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ======================================================
-    CONTACT
-====================================================== -->
-
-<section
-    id="contact"
-    class="contact"
->
-
-    <div class="container">
-
+    <section id="contact" class="contact">
+      <div class="container">
         <div class="contact__content">
-
-            <h2 class="contact__title">
-
-                Hablemos.
-
-            </h2>
-
-            <p class="contact__description">
-
-                Si tenés una idea, un proyecto o simplemente querés conocer mi trabajo, estoy disponible para nuevas colaboraciones.
-
-            </p>
-
-            <div class="contact__buttons">
-
-                <a
-                    href="mailto:gabrielnicola9@gmail.com?subject=Consulta-Edicion"
-                    class="contact__button interactive"
-                >
-
-                    <span>Email</span>
-
-                    <span class="contact__icon">
-
-                        ↗
-
-                    </span>
-
-                </a>
-
-                <a
-                    href="https://instagram.com/gabiedicion"
-                    target="_blank"
-                    class="contact__button interactive"
-                >
-
-                    <span>Instagram</span>
-
-                    <span class="contact__icon">
-
-                        ↗
-
-                    </span>
-
-                </a>
-
-                <a
-                    href="https://www.linkedin.com/in/gabriel-nicola-a321bb219/"
-                    target="_blank"
-                    class="contact__button interactive"
-                >
-
-                    <span>LinkedIn</span>
-
-                    <span class="contact__icon">
-
-                        ↗
-
-                    </span>
-
-                </a>
-
-                <a
-                    href="https://wa.me/TUNUMERO"
-                    target="_blank"
-                    class="contact__button interactive"
-                >
-
-                    <span>WhatsApp</span>
-
-                    <span class="contact__icon">
-
-                        ↗
-
-                    </span>
-
-                </a>
-
-            </div>
-
+          <p class="section-kicker">¿TENÉS UN PROYECTO?</p>
+          <h2 class="contact__title">Hablemos.</h2>
+          <p class="contact__description">Si tenés una idea, un proyecto o querés trabajar juntos, escribime. Estoy disponible para nuevas colaboraciones.</p>
+          <div class="contact__buttons">
+            <a href="mailto:gabrielnicola9@gmail.com?subject=Consulta%20por%20edici%C3%B3n" class="contact__button"><span>Email</span><span class="contact__icon">↗</span></a>
+            <a href="https://instagram.com/gabiedicion" target="_blank" rel="noopener noreferrer" class="contact__button"><span>Instagram</span><span class="contact__icon">↗</span></a>
+            <a href="https://wa.me/543435430824" target="_blank" rel="noopener noreferrer" class="contact__button"><span>WhatsApp</span><span class="contact__icon">↗</span></a>
+          </div>
         </div>
-
-    </div>
-
-</section>
-
-</main>
-
-<!-- ======================================================
-    JAVASCRIPT
-====================================================== -->
-
-<script src="js/navbar.js"></script>
-<script src="js/work.js"></script>
-<script src="js/interactions.js"></script>
-<script src="js/tiktok.js"></script>
-<script src="js/theme.js"></script>
-<script async src="https://www.tiktok.com/embed.js"></script>
-<script src="https://unpkg.com/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
-
+        <footer class="site-footer"><span>gabi © <span id="year"></span></span><a href="#hero">Volver arriba ↑</a></footer>
+      </div>
+    </section>
+  </main>
+  <script src="js/navbar.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/portfolio.js"></script>
 </body>
-
 </html>
