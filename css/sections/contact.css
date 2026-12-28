@@ -12,3 +12,17 @@
 .site-footer { display:flex; justify-content:space-between; margin-top:120px; padding:22px 0; border-top:1px solid rgba(0,0,0,.12); color:#85847f; font-size:.78rem; }
 .site-footer a { color:#171717; }
 @media(max-width:650px) { .contact__buttons { grid-template-columns:1fr; } .contact__button { padding:21px; } .contact__description { margin-bottom:40px; } .site-footer { margin-top:80px; } }
+
+/* Monochrome contact marks */
+.contact__identity { display:inline-flex; align-items:center; gap:13px; }
+.contact__emoji {
+  display:inline-grid;
+  place-items:center;
+  width:24px;
+  color:#242522;
+  font-family:"Apple Symbols","Segoe UI Symbol",serif;
+  font-size:1.35rem;
+  line-height:1;
+  filter:grayscale(1);
+}
+.contact__button:hover .contact__emoji { transform:translateY(-1px); }
