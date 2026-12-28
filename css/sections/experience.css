@@ -222,3 +222,29 @@
 .process__copy .process__delivery-title span { color:#242522; font-style:normal; }
 .process__copy .process__delivery-title em { color:#96958d; font-style:normal; }
 .process__slide.is-chat-fading .chat-timeline__track i { animation:none!important; transform:scaleX(0); }
+
+
+/* Slide 3: messages follow the real payment-and-delivery sequence. */
+.process__slide--delivery .chat-bubble--me { align-self:flex-start; background:#fff; border-top-left-radius:3px; border-top-right-radius:10px; }
+.process__slide--delivery .chat-bubble--client { align-self:flex-end; background:#d9fdd3; border-top-left-radius:10px; border-top-right-radius:3px; }
+.process__slide--delivery .chat-transfer { align-self:flex-end; width:82%; background:#d9fdd3; border-top-right-radius:3px; }
+.process__slide--delivery .chat-file-preview { align-self:flex-start; display:flex; align-items:center; gap:9px; width:86%; padding:10px; border-radius:9px; border-top-left-radius:3px; background:#fff; color:#33352e; box-shadow:0 1px 1px #0000000c; opacity:0; animation:chatMessageIn .75s ease-out forwards; animation-play-state:paused; }
+.chat-file-preview__play { width:30px; height:30px; flex:0 0 30px; display:grid; place-items:center; padding-left:2px; border-radius:7px; background:#e8e7df; color:#35372f; font-size:12px; }
+.chat-file-preview span:nth-child(2) { display:grid; gap:3px; }
+.chat-file-preview strong { font-size:10px; }
+.chat-file-preview small { color:#85857d; font-size:8px; }
+.chat-file-preview b { margin-left:auto; color:#77786f; font-weight:400; }
+.process__slide--delivery .chat-in-1 { animation-delay:.45s; }
+.process__slide--delivery .chat-in-2 { animation-delay:2.0s; }
+.process__slide--delivery .chat-in-3 { animation-delay:3.55s; }
+.process__slide--delivery .chat-in-4 { animation-delay:5.1s; }
+.process__slide--delivery .chat-in-5 { animation-delay:6.65s; }
+.process__slide--delivery .chat-in-6 { animation-delay:8.2s; }
+.process__slide--delivery .chat-in-7 { animation-delay:9.75s; }
+.process__slide--delivery .chat-file-preview,
+.process__slide--delivery .chat-transfer,
+.process__slide--delivery .chat-file-final { animation-play-state:paused; }
+.process__slide--delivery.is-chat-playing .chat-file-preview,
+.process__slide--delivery.is-chat-playing .chat-transfer,
+.process__slide--delivery.is-chat-playing .chat-file-final { animation-play-state:running; }
+.process__slide--delivery.is-chat-playing .chat-bubble { animation-play-state:running; }
