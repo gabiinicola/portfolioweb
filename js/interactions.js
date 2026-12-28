@@ -121,60 +121,64 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 
-/* CHAT STORY LOOP: play on entry, fade four seconds after the last message,
-   replay automatically, and restart immediately when the user hovers/taps the visual. */
+/* CHAT STORY LOOP: reliably replay CSS animations and fade after the final event. */
 (() => {
   const rail = document.getElementById("process-rail");
   if (!rail) return;
   const slides = Array.from(rail.querySelectorAll(".process__slide"));
-  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   slides.forEach((slide) => {
-    let loopTimer = null;
-    let started = false;
+    let timer;
+    let hasStarted = false;
     const visual = slide.querySelector(".process__visual");
-    const lastMessage = slide.querySelector(".chat-in-5, .chat-in-6") ||
-      slide.querySelector(".chat-bubble:last-of-type, .chat-file-final:last-of-type");
-
-    const getLastDelay = () => {
-      if (!lastMessage) return 0;
-      const style = getComputedStyle(lastMessage);
-      const delay = style.animationDelay.split(",")[0].trim();
-      const duration = style.animationDuration.split(",")[0].trim();
-      const seconds = value => value.endsWith("ms") ? parseFloat(value) / 1000 : parseFloat(value) || 0;
-      return seconds(delay) + seconds(duration);
-    };
+    const animatedItems = Array.from(slide.querySelectorAll(
+      ".chat-bubble, .chat-attachment, .chat-transfer, .chat-file-final, .chat-file-preview, .chat-timeline"
+    ));
 
     const play = () => {
-      if (prefersReduced) {
+      if (reduced) {
         slide.classList.add("is-chat-playing");
         return;
       }
-      clearTimeout(loopTimer);
+      window.clearTimeout(timer);
       slide.classList.remove("is-chat-fading", "is-chat-playing");
-      // Force a style flush so CSS animations restart from their first frame.
+
+      // Explicitly clear the previous CSS animation state before replaying.
+      animatedItems.forEach((item) => {
+        item.style.animation = "none";
+        item.style.opacity = "0";
+        item.style.transform = "translateY(9px) scale(.98)";
+      });
       void slide.offsetWidth;
+      animatedItems.forEach((item) => {
+        item.style.removeProperty("animation");
+        item.style.removeProperty("opacity");
+        item.style.removeProperty("transform");
+      });
+      void slide.offsetWidth;
+
       slide.classList.add("is-chat-playing");
-      started = true;
-      const sequenceEnd = getLastDelay();
-      loopTimer = window.setTimeout(() => {
+      hasStarted = true;
+      const lastDelay = Number(slide.dataset.loopEnd || 7.25);
+      timer = window.setTimeout(() => {
         slide.classList.add("is-chat-fading");
-        loopTimer = window.setTimeout(play, 900);
-      }, (sequenceEnd + 4) * 1000);
+        timer = window.setTimeout(play, 900);
+      }, (lastDelay + 4) * 1000);
     };
 
     if (visual) {
       visual.addEventListener("pointerenter", () => {
-        if (started) play();
+        if (hasStarted) play();
       });
       visual.addEventListener("focusin", () => {
-        if (started) play();
+        if (hasStarted) play();
       });
       visual.setAttribute("tabindex", "0");
     }
 
     slide._startChatLoop = () => {
-      if (!started) play();
+      if (!hasStarted) play();
     };
   });
 
