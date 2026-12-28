@@ -2,11 +2,12 @@
 (() => {
   const initHalo = () => {
     const halo = document.querySelector(".global-glow");
-    if (!halo || !window.matchMedia("(pointer: fine)").matches) return;
+    if (!halo) return;
     let raf = 0;
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 2;
     const move = event => {
+      if (event.pointerType === "touch") return;
       x = event.clientX;
       y = event.clientY;
       if (raf) return;
