@@ -119,3 +119,24 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { passive: false });
   update();
 })();
+
+
+/* PLAY EACH CHAT ONLY WHEN ITS SLIDE ENTERS VIEW — ONCE */
+(() => {
+  const rail = document.getElementById("process-rail");
+  if (!rail) return;
+  const slides = rail.querySelectorAll(".process__slide");
+  if (!("IntersectionObserver" in window)) {
+    slides[0]?.classList.add("is-chat-playing");
+    return;
+  }
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+        entry.target.classList.add("is-chat-playing");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { root: rail, threshold: [0.6] });
+  slides.forEach((slide) => observer.observe(slide));
+})();
