@@ -1,61 +1,82 @@
 const videoProjects = [
- {platform:"Instagram",url:"https://www.instagram.com/p/DfiQekhJUXK/?hl=es",display:"3 M"},
- {platform:"Facebook",url:"https://www.facebook.com/reel/880960098342061",display:"2 M"},
- {platform:"TikTok",url:"https://www.tiktok.com/@fabriyrochiiok/video/7635343919722614034",display:"1,3 M"},
- {platform:"Facebook",url:"https://www.facebook.com/reel/936591288703416",display:"980 mil"},
- {platform:"Facebook",url:"https://www.facebook.com/reel/1276512727580403",display:"950 mil"},
- {platform:"TikTok",url:"https://www.tiktok.com/@gabiedicion/video/7578943813582884107",display:"650 mil"},
- {platform:"Facebook",url:"https://www.facebook.com/reel/1964958438222788",display:"570 mil"},
- {platform:"Facebook",url:"https://www.facebook.com/reel/1552016613308696",display:"430 mil"},
- {platform:"Facebook",url:"https://www.facebook.com/reel/1931829874163564",display:"420 mil"},
- {platform:"Facebook",url:"https://www.facebook.com/reel/2150690232177893",display:"350 mil"},
- {platform:"Facebook",url:"https://www.facebook.com/reel/3600492336775729",display:"300 mil"},
- {platform:"TikTok",url:"",display:"260 mil",pending:true},
- {platform:"Facebook",url:"https://www.facebook.com/reel/1530327032227866",display:"170 mil"},
- {platform:"Facebook",url:"https://www.facebook.com/reel/1589257846043083",display:"150 mil"},
- {platform:"TikTok",url:"",display:"150 mil",pending:true},
- {platform:"TikTok",url:"https://www.tiktok.com/@gabiedicion/video/7618713523740249351",display:"100 mil"}
+  { platform: "Instagram", views: "3 M", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499236/1-_3M.mp4" },
+  { platform: "Facebook", views: "2 M", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499235/7-2m.mp4" },
+  { platform: "TikTok", views: "1,3 M", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499023/12-1.3m.mp4" },
+  { platform: "Facebook", views: "980 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499229/4-980k.mp4" },
+  { platform: "Facebook", views: "950 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499241/9-950k.mp4" },
+  { platform: "TikTok", views: "650 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798498003/13-650k.mp4" },
+  { platform: "Facebook", views: "570 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/2-570k.mp4" },
+  { platform: "Facebook", views: "430 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499228/8-430k.mp4" },
+  { platform: "Facebook", views: "420 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/5-420k.mp4" },
+  { platform: "Facebook", views: "350 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/3-_350k.mp4" },
+  { platform: "Facebook", views: "300 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499239/6-300k.mp4" },
+  { platform: "TikTok", views: "260 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497656/15-260k.mp4" },
+  { platform: "Facebook", views: "170 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499226/10-170k.mp4" },
+  { platform: "Facebook", views: "150 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499236/11-150k.mp4" },
+  { platform: "TikTok", views: "150 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497641/16-150k.mp4" },
+  { platform: "TikTok", views: "100 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497673/14-100k.mp4" }
 ];
+
 const grid = document.getElementById("video-grid");
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
 
-function makeCard(item, index) {
+function makeCard(item, index, duplicate = false) {
   const number = String(index + 1).padStart(2, "0");
-  const poster = '<div class="work__poster work__poster--' + item.platform.toLowerCase() + '"><span class="work__views">' + item.display + ' views</span><span class="work__poster-index">' + number + '</span><span class="work__play" aria-hidden="true">▶</span><span class="work__poster-platform">' + item.platform + '</span><span class="work__poster-hint">' + (item.pending ? "PRÓXIMAMENTE" : "VER VIDEO ↗") + '</span></div>';
-  const card = item.url
-    ? '<a class="work__card" href="' + item.url + '" target="_blank" rel="noopener noreferrer" aria-label="Abrir video ' + number + '">' + poster + '</a>'
-    : '<div class="work__card" aria-label="Video ' + number + ' pendiente de enlace">' + poster + '</div>';
-  return '<article class="work__item">' + card + '<div class="work__item-footer"><span class="work__platform">' + item.platform + '</span><span class="work__views-label">' + item.display + ' views</span></div></article>';
+  const article = document.createElement("article");
+  article.className = "work__item";
+  if (duplicate) article.setAttribute("aria-hidden", "true");
+
+  const media = document.createElement("div");
+  media.className = "work__media";
+
+  const video = document.createElement("video");
+  video.className = "work__video";
+  video.src = item.src;
+  video.controls = !duplicate;
+  video.preload = "none";
+  video.playsInline = true;
+  video.setAttribute("aria-label", "Video " + number + " · " + item.views + " reproducciones");
+  if (duplicate) {
+    video.tabIndex = -1;
+    video.muted = true;
+    video.controls = false;
+  }
+  media.appendChild(video);
+
+  const footer = document.createElement("div");
+  footer.className = "work__item-footer";
+  const platform = document.createElement("span");
+  platform.className = "work__platform";
+  platform.textContent = item.platform;
+  const views = document.createElement("span");
+  views.className = "work__views-label";
+  views.textContent = item.views + " views";
+  footer.append(platform, views);
+  article.append(media, footer);
+  return article;
 }
 
 if (grid) {
-  const cards = videoProjects.map(makeCard).join("");
-  grid.innerHTML = '<div class="work__track">' + cards + cards + '</div>';
-  const track = grid.querySelector(".work__track");
-  let offset = 0;
-  let previousTime = 0;
-  let halfWidth = track.scrollWidth / 2;
-  let paused = false;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const measure = () => { halfWidth = track.scrollWidth / 2; };
-  if ("ResizeObserver" in window) new ResizeObserver(measure).observe(track);
-  const animate = (time) => {
-    if (!previousTime) previousTime = time;
-    const delta = Math.min((time - previousTime) / 1000, 0.05);
-    previousTime = time;
-    if (!paused && !reducedMotion && halfWidth > 0) {
-      offset = (offset + 28 * delta) % halfWidth;
-      track.style.transform = "translate3d(" + (-offset) + "px,0,0)";
-    }
-    requestAnimationFrame(animate);
-  };
-  requestAnimationFrame(animate);
-  grid.addEventListener("mouseenter", () => { paused = true; });
-  grid.addEventListener("mouseleave", () => { paused = false; });
-  grid.addEventListener("focusin", () => { paused = true; });
-  grid.addEventListener("focusout", (event) => {
-    if (!grid.contains(event.relatedTarget)) paused = false;
+  const track = document.createElement("div");
+  track.className = "work__track";
+  const primary = document.createElement("div");
+  primary.className = "work__track-group";
+  primary.setAttribute("aria-label", "Selección de 16 videos");
+  videoProjects.forEach((item, index) => primary.appendChild(makeCard(item, index)));
+  const clone = document.createElement("div");
+  clone.className = "work__track-group";
+  clone.setAttribute("aria-hidden", "true");
+  videoProjects.forEach((item, index) => clone.appendChild(makeCard(item, index, true)));
+  track.append(primary, clone);
+  grid.replaceChildren(track);
+
+  const pause = () => grid.classList.add("is-paused");
+  const resume = () => grid.classList.remove("is-paused");
+  grid.addEventListener("mouseenter", pause);
+  grid.addEventListener("mouseleave", resume);
+  grid.addEventListener("focusin", pause);
+  grid.addEventListener("focusout", event => {
+    if (!grid.contains(event.relatedTarget)) resume();
   });
-  document.addEventListener("visibilitychange", () => { previousTime = 0; });
 }
