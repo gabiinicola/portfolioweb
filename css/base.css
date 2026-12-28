@@ -26,35 +26,46 @@ svg{display:block}
 .text-center{text-align:center}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 
-/* Minimal page-load progress indicator */
-.page-loader {
-  position:fixed;
-  inset:0 0 auto;
-  z-index:9999;
-  height:2px;
-  pointer-events:none;
-  background:rgba(23,23,23,.08);
-  opacity:1;
-  transition:opacity .35s ease;
+
+
+/* Full-screen intro loading experience */
+.intro-loader {
+  position:fixed; inset:0; z-index:10000;
+  display:grid; place-items:center;
+  background:#fafaf8; color:#171717;
+  opacity:1; visibility:visible;
+  transition:opacity .65s ease, visibility .65s ease;
 }
-.page-loader__bar {
-  display:block;
-  width:0;
-  height:100%;
-  background:#171717;
-  animation:page-loader-progress 1.5s cubic-bezier(.22,1,.36,1) forwards;
+.intro-loader.is-hidden { opacity:0; visibility:hidden; pointer-events:none; }
+.intro-loader__content {
+  width:min(260px,70vw);
+  display:flex; flex-direction:column; align-items:center;
 }
-.page-loader.is-complete { opacity:0; }
-.page-loader.is-complete .page-loader__bar {
-  width:100%;
-  animation:none;
-  transition:width .25s ease;
+.intro-loader__image {
+  width:76px; height:76px; object-fit:cover;
+  border-radius:50%; margin-bottom:24px;
 }
-@keyframes page-loader-progress {
-  from { width:0; }
-  to { width:88%; }
+.intro-loader__brand {
+  font-size:clamp(36px,5vw,48px);
+  font-weight:600; letter-spacing:-.075em;
+  line-height:1; margin-bottom:32px;
+}
+.intro-loader__progress {
+  width:100%; display:flex; align-items:center; gap:12px;
+}
+.intro-loader__track {
+  height:2px; flex:1; overflow:hidden;
+  background:rgba(23,23,23,.13);
+}
+.intro-loader__fill {
+  display:block; width:0; height:100%;
+  background:#171717; transition:width .12s linear;
+}
+.intro-loader__percent {
+  width:34px; text-align:right;
+  font-size:11px; font-variant-numeric:tabular-nums;
+  color:#777; letter-spacing:.02em;
 }
 @media(prefers-reduced-motion:reduce) {
-  .page-loader__bar { animation-duration:.01ms; }
-  .page-loader { transition:none; }
+  .intro-loader,.intro-loader__fill { transition:none; }
 }
