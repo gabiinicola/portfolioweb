@@ -222,7 +222,7 @@ document.addEventListener("DOMContentLoaded", () => {
   let previousY = window.scrollY;
   let ticking = false;
   const topThreshold = 36;
-  const movementThreshold = 5;
+  const movementThreshold = 1;
 
   const updateNavbar = () => {
     const currentY = window.scrollY;
