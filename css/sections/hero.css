@@ -183,3 +183,6 @@
         transition: none;
     }
 }
+
+/* Accent treatment for the accumulated-view count. */
+.hero__impact-number em { color:#96958d; font-style:normal; }
