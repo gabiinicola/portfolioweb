@@ -101,3 +101,13 @@
  .process__navigation { font-size:.58rem; }
 }
 @media(prefers-reduced-motion:reduce) { .process-art * { animation:none!important; } .process__rail { scroll-behavior:auto; } }
+
+/* First conversation: client on the right in WhatsApp green; gabi on the left in white. */
+.process__slide--payment .chat-bubble--client { align-self:flex-end; background:#d9fdd3; border-top-left-radius:10px; border-top-right-radius:3px; }
+.process__slide--payment .chat-bubble--me { align-self:flex-start; background:#fff; border-top-left-radius:3px; border-top-right-radius:10px; }
+.process__slide--payment .chat-attachment,
+.process__slide--payment .chat-transfer { align-self:flex-end; background:#d9fdd3; opacity:0; animation:chatMessageIn .75s ease-out forwards; animation-play-state:paused; }
+.process__slide--payment .chat-attachment { border-top-right-radius:3px; }
+.process__slide--payment .chat-transfer { border-top-right-radius:3px; }
+.process__slide--payment.is-chat-playing .chat-attachment,
+.process__slide--payment.is-chat-playing .chat-transfer { animation-play-state:running; }
