@@ -218,3 +218,7 @@
 }
 .process__slide--payment .process__copy .process__first-title em,
 .process__slide--delivery .process__copy h3 em { color:#96958d; font-style:normal; }
+
+.process__copy .process__delivery-title span { color:#242522; font-style:normal; }
+.process__copy .process__delivery-title em { color:#96958d; font-style:normal; }
+.process__slide.is-chat-fading .chat-timeline__track i { animation:none!important; transform:scaleX(0); }
