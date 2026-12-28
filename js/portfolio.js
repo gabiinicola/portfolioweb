@@ -11,7 +11,6 @@ const videoProjects = [
  {platform:"Facebook",url:"https://www.facebook.com/reel/2150690232177893",display:"350 mil"},
  {platform:"Facebook",url:"https://www.facebook.com/share/v/1CiePfJpyo/",display:"300 mil"},
  {platform:"Facebook",url:"https://www.facebook.com/reel/3600492336775729",display:"300 mil"},
- {platform:"TikTok",url:"https://www.tiktok.com/@gabiedicion/video/759053276551107717",display:"170 mil"},
  {platform:"Facebook",url:"https://www.facebook.com/reel/1530327032227866",display:"170 mil"},
  {platform:"Facebook",url:"https://www.facebook.com/reel/1589257846043083",display:"150 mil"},
  {platform:"TikTok",url:"https://www.tiktok.com/@gabiedicion/video/7618713523740249351",display:"100 mil"}
