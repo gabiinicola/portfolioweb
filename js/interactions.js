@@ -25,7 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     /* ======================================================
-        HERO TOOL 3D PROXIMITY TILT
+        HERO TOOLS — GROUP PROXIMITY 3D TILT
+        The three icons react together before the cursor reaches them.
     ====================================================== */
 
     const toolsArea = document.querySelector(".hero__tools");
@@ -41,35 +42,33 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         };
 
-        toolsArea.addEventListener("pointermove", (event) => {
-            tools.forEach((tool) => {
-                const rect = tool.getBoundingClientRect();
-                const centerX = rect.left + rect.width / 2;
-                const centerY = rect.top + rect.height / 2;
-                const dx = event.clientX - centerX;
-                const dy = event.clientY - centerY;
-                const distance = Math.hypot(dx, dy);
-                const radius = 190;
+        window.addEventListener("pointermove", (event) => {
+            const rect = toolsArea.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            const dx = event.clientX - centerX;
+            const dy = event.clientY - centerY;
+            const distance = Math.hypot(dx, dy);
+            const radius = 520;
 
-                if (distance < radius) {
-                    const influence = 1 - distance / radius;
-                    const localX = Math.max(-1, Math.min(1, dx / (rect.width / 2)));
-                    const localY = Math.max(-1, Math.min(1, dy / (rect.height / 2)));
+            if (distance < radius) {
+                const influence = 1 - distance / radius;
+                const horizontal = Math.max(-1, Math.min(1, dx / 360));
+                const vertical = Math.max(-1, Math.min(1, dy / 260));
 
-                    tool.style.setProperty("--tilt-x", `${localX * 17 * influence}deg`);
-                    tool.style.setProperty("--tilt-y", `${-localY * 13 * influence}deg`);
-                    tool.style.setProperty("--hover-scale", `${1 + .12 * influence}`);
+                tools.forEach((tool, index) => {
+                    const stagger = (index - 1) * 1.5;
+                    tool.style.setProperty("--tilt-x", `${horizontal * 19 * influence + stagger}deg`);
+                    tool.style.setProperty("--tilt-y", `${-vertical * 15 * influence}deg`);
+                    tool.style.setProperty("--hover-scale", `${1 + .16 * influence}`);
                     tool.classList.add("is-near");
-                } else {
-                    tool.style.setProperty("--tilt-x", "0deg");
-                    tool.style.setProperty("--tilt-y", "0deg");
-                    tool.style.setProperty("--hover-scale", "1");
-                    tool.classList.remove("is-near");
-                }
-            });
+                });
+            } else {
+                resetTools();
+            }
         });
 
-        toolsArea.addEventListener("pointerleave", resetTools);
+        window.addEventListener("blur", resetTools);
     }
 
     /* ======================================================
