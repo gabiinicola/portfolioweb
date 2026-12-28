@@ -68,7 +68,7 @@
         </div>
         <div class="work__toolbar">
           <span class="work__count"><strong>16</strong> publicaciones</span>
-          <span class="work__total">11,78 M de reproducciones en esta selección*</span>
+          <span class="work__total">11,78 M de reproducciones en esta selección</span>
         </div>
         <div class="work__grid" id="video-grid" aria-live="polite"></div>
         <div class="work__pagination">
@@ -78,7 +78,6 @@
             <button class="work__button" id="videos-next" type="button" aria-label="Ver videos siguientes">→</button>
           </div>
         </div>
-        <p class="work__footnote">*Visualizaciones informadas para cada publicación al momento de armar este portfolio. Las cifras pueden cambiar con el tiempo.</p>
       </div>
     </section>
 
@@ -89,26 +88,22 @@
           <h2 class="process__heading">Claro desde el<br><span>primer día.</span></h2>
           <p class="process__lead">Para que el proyecto avance bien, estas son las condiciones y etapas que acordamos antes de empezar.</p>
         </div>
-        <div class="process__grid">
-          <article class="process__card">
-            <span class="process__number">01 / PAGOS</span>
-            <h3>Una forma simple de trabajar.</h3>
-            <p>El pago se divide en dos partes:</p>
-            <ul><li><strong>50%</strong> para comenzar el proyecto.</li><li><strong>50%</strong> al finalizar, antes de entregar los archivos finales.</li></ul>
-          </article>
-          <article class="process__card">
-            <span class="process__number">02 / PLAZOS</span>
-            <h3>Organización y tiempos.</h3>
-            <p>Los tiempos de entrega se definen según el formato, la cantidad de piezas y la complejidad de cada proyecto.</p>
-            <p>El plazo comienza cuando recibo todo el material necesario. Los cambios y revisiones pueden modificar la fecha acordada.</p>
-          </article>
-          <article class="process__card">
-            <span class="process__number">03 / PRODUCCIÓN Y ENTREGA</span>
-            <h3>Un proceso claro.</h3>
-            <p>Definimos el estilo y el alcance antes de editar. Durante el proceso coordinamos las revisiones incluidas y, una vez aprobado el trabajo y completado el pago, entrego los archivos finales acordados.</p>
-            <p>Los cambios que excedan lo acordado inicialmente pueden tener un costo adicional.</p>
-            <small>La edición no garantiza visualizaciones, viralidad ni cifras específicas. El rendimiento también depende del contenido, la audiencia, la publicación y la plataforma.</small>
-          </article>
+        <div class="process__rail-wrap">
+          <div class="process__rail" id="process-rail" tabindex="0" aria-label="Etapas de trabajo. Desplazate horizontalmente para ver cada etapa.">
+            <article class="process__slide process__slide--payment">
+              <div class="process__visual" aria-hidden="true"><div class="process-art process-art--payment"><span class="payment-orbit"></span><span class="payment-core">$</span><span class="payment-dot"></span><span class="payment-ring"></span></div></div>
+              <div class="process__copy"><span class="process__number">01 / PAGOS</span><h3>Una forma simple de trabajar.</h3><p>El pago se divide en dos partes:</p><ul><li><strong>50%</strong> para comenzar el proyecto.</li><li><strong>50%</strong> al finalizar, antes de entregar los archivos finales.</li></ul></div>
+            </article>
+            <article class="process__slide process__slide--timing">
+              <div class="process__visual" aria-hidden="true"><div class="process-art process-art--timing"><span class="clock-face"><i></i><b></b></span><span class="clock-orbit"></span><span class="clock-spark"></span></div></div>
+              <div class="process__copy"><span class="process__number">02 / PLAZOS</span><h3>Organización y tiempos.</h3><p>Los tiempos de entrega se definen según el formato, la cantidad de piezas y la complejidad de cada proyecto.</p><p>El plazo comienza cuando recibo todo el material necesario. Los cambios y revisiones pueden modificar la fecha acordada.</p></div>
+            </article>
+            <article class="process__slide process__slide--delivery">
+              <div class="process__visual" aria-hidden="true"><div class="process-art process-art--delivery"><span class="delivery-box"></span><span class="delivery-check">✓</span><span class="delivery-line"></span><span class="delivery-spark"></span></div></div>
+              <div class="process__copy"><span class="process__number">03 / PRODUCCIÓN Y ENTREGA</span><h3>Un proceso claro.</h3><p>Definimos el estilo y el alcance antes de editar. Durante el proceso coordinamos las revisiones incluidas y, una vez aprobado el trabajo y completado el pago, entrego los archivos finales acordados.</p><p>Los cambios que excedan lo acordado inicialmente pueden tener un costo adicional.</p><small>La edición no garantiza visualizaciones, viralidad ni cifras específicas. El rendimiento también depende del contenido, la audiencia, la publicación y la plataforma.</small></div>
+            </article>
+          </div>
+          <div class="process__navigation"><span>DESLIZÁ PARA CONTINUAR <span aria-hidden="true">→</span></span><div><button type="button" class="process__nav-button" id="process-prev" aria-label="Etapa anterior" disabled>←</button><button type="button" class="process__nav-button" id="process-next" aria-label="Siguiente etapa">→</button></div></div>
         </div>
       </div>
     </section>
