@@ -1,7 +1,7 @@
 /* GLOBAL RESPONSIVE */
 @media(max-width:1200px) { .container { width:min(var(--container),92%); } }
 @media(max-width:768px) {
- .hero { min-height:100svh; padding:130px 0 90px; }
+ .hero { min-height:100svh; padding:96px 0 52px; }
  .hero__title { font-size:clamp(5rem,15vw,8rem); }
  .hero__impact-number { font-size:clamp(3.2rem,8vw,6rem); }
  .hero__tools { gap:clamp(28px,7vw,54px); }
@@ -13,9 +13,9 @@
  .container { width:calc(100% - 40px); }
  .hero__title { font-size:clamp(4rem,18vw,6rem); }
  .hero__impact-number { font-size:clamp(2.8rem,10vw,4.5rem); }
- .hero__experience { margin-top:38px; font-size:1.05rem; }
- .hero__impact { margin-top:30px; }
- .hero__tools { margin-top:38px; gap:24px; }
+ .hero__experience { margin-top:28px; font-size:1.05rem; }
+ .hero__impact { margin-top:24px; }
+ .hero__tools { margin-top:26px; gap:24px; }
  .hero__tool { width:88px; height:88px; }
  .hero__tool img { width:80px; height:80px; }
  .hero__tool--ps span { font-size:66px; }
