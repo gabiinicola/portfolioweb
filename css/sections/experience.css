@@ -17,6 +17,11 @@
 .process__copy p + p { margin-top:13px; }
 .process__copy ul { display:grid; gap:10px; margin-top:16px; padding-left:18px; list-style:disc; }
 .process__copy li strong { color:#171717; }
+.process__steps { display:grid; gap:16px; margin-top:26px; padding:0; list-style:none; counter-reset:process-step; }
+.process__steps li { display:grid; grid-template-columns:30px 1fr; column-gap:12px; align-items:baseline; counter-increment:process-step; }
+.process__steps li::before { content:"0" counter(process-step); grid-row:1 / span 2; color:#99988f; font-size:.68rem; letter-spacing:.08em; }
+.process__steps li strong { color:#171717; font-size:.94rem; font-weight:600; }
+.process__steps li span { grid-column:2; color:#696963; font-size:.88rem; line-height:1.55; }
 .process__copy small { display:block; margin-top:22px; color:#85847f; font-size:.72rem; line-height:1.55; }
 .process__navigation { display:flex; justify-content:space-between; align-items:center; margin-top:22px; color:#898881; font-size:.68rem; letter-spacing:.13em; }
 .process__navigation>div { display:flex; gap:9px; }
