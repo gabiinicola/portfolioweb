@@ -1,4 +1,4 @@
-/* Full-screen intro loader with a short simulated progress sequence. */
+/* Full-screen intro loader: steady progress, then completion when assets load. */
 (() => {
   const loader = document.getElementById("intro-loader");
   const fill = document.getElementById("intro-loader-fill");
@@ -12,8 +12,8 @@
     label.textContent = Math.round(progress) + "%";
   };
   const timer = window.setInterval(() => {
-    if (progress < 88) paint(progress + (progress < 45 ? 4 : 1.8));
-    else if (loaded && progress < 100) paint(progress + 4);
+    if (progress < 90) paint(progress + Math.max(0.25, (90 - progress) * 0.035));
+    else if (loaded && progress < 100) paint(progress + 2.5);
     if (progress >= 100) {
       window.clearInterval(timer);
       window.setTimeout(() => loader.classList.add("is-hidden"), 220);
