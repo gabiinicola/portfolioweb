@@ -5,24 +5,14 @@
 .contact .section-kicker { color:#898983; }
 .contact__title { margin:0 0 24px; font-size:clamp(4rem,9vw,7.5rem); line-height:.9; letter-spacing:-.075em; font-weight:500; }
 .contact__description { max-width:570px; margin-bottom:58px; color:#73736d; font-size:1.08rem; line-height:1.75; }
-.contact__buttons { display:grid; grid-template-columns:repeat(3,1fr); width:100%; gap:14px; }
+.contact__buttons { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); width:100%; gap:14px; }
 .contact__button { display:flex; align-items:center; justify-content:space-between; padding:24px 25px; border:1px solid rgba(0,0,0,.12); border-radius:12px; color:#171717; background:#fff; font-weight:500; transition:transform .25s ease,border-color .25s ease,background .25s ease; }
 .contact__button:hover { transform:translateY(-4px); border-color:#171717; background:#f5f4f0; }
-.contact__icon { font-size:1.1rem; }
+.contact__icon { font-size:1.1rem; flex:0 0 auto; }
+.contact__identity { display:inline-flex; align-items:center; gap:13px; min-width:0; }
+.contact__brand { width:20px; height:20px; object-fit:contain; flex:0 0 20px; }
+.contact__brand--email { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 .site-footer { display:flex; justify-content:space-between; margin-top:120px; padding:22px 0; border-top:1px solid rgba(0,0,0,.12); color:#85847f; font-size:.78rem; }
 .site-footer a { color:#171717; }
-@media(max-width:650px) { .contact__buttons { grid-template-columns:1fr; } .contact__button { padding:21px; } .contact__description { margin-bottom:40px; } .site-footer { margin-top:80px; } }
+@media(max-width:760px) { .contact__buttons { grid-template-columns:repeat(5,minmax(132px,1fr)); overflow-x:auto; padding:0 0 8px; } .contact__button { padding:20px 16px; } .contact__identity { gap:9px; } .contact__description { margin-bottom:40px; } .site-footer { margin-top:80px; } }
 
-/* Monochrome contact marks */
-.contact__identity { display:inline-flex; align-items:center; gap:13px; }
-.contact__emoji {
-  display:inline-grid;
-  place-items:center;
-  width:24px;
-  color:#242522;
-  font-family:"Apple Symbols","Segoe UI Symbol",serif;
-  font-size:1.35rem;
-  line-height:1;
-  filter:grayscale(1);
-}
-.contact__button:hover .contact__emoji { transform:translateY(-1px); }
