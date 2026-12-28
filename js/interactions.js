@@ -10,7 +10,8 @@ document.addEventListener("DOMContentLoaded", () => {
         GLOBAL GLOW MOUSEMOVE
     ====================================================== */
 
-    const globalGlow = document.querySelector(".global-glow");\n    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    const globalGlow = document.querySelector(".global-glow");
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
 
     if (globalGlow && finePointer) {
         window.addEventListener("mousemove", (event) => {
