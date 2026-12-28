@@ -16,6 +16,7 @@
     else if (loaded && progress < 100) paint(progress + 2.5);
     if (progress >= 100) {
       window.clearInterval(timer);
+      document.body.classList.add("page-ready");
       window.setTimeout(() => loader.classList.add("is-hidden"), 220);
       window.setTimeout(() => loader.remove(), 950);
     }
