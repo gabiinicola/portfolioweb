@@ -10,9 +10,9 @@ document.addEventListener("DOMContentLoaded", () => {
         GLOBAL GLOW MOUSEMOVE
     ====================================================== */
 
-    const globalGlow = document.querySelector(".global-glow");
+    const globalGlow = document.querySelector(".global-glow");\n    const finePointer = window.matchMedia("(pointer: fine)").matches;
 
-    if (globalGlow) {
+    if (globalGlow && finePointer) {
         window.addEventListener("mousemove", (event) => {
             globalGlow.style.left = `${event.clientX}px`;
             globalGlow.style.top = `${event.clientY}px`;
