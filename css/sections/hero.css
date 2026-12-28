@@ -53,11 +53,13 @@
 }
 
 .hero__experience {
+    max-width: 900px;
     margin-top: clamp(42px, 7vh, 76px);
     color: var(--color-text-secondary);
     font-size: clamp(1.1rem, 2vw, 1.65rem);
     font-weight: 500;
     letter-spacing: .005em;
+    line-height: 1.35;
     animation: heroRise .9s .12s cubic-bezier(.2,.7,.2,1) both;
 }
 
@@ -90,14 +92,15 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: clamp(42px, 6vw, 72px);
+    gap: clamp(48px, 7vw, 86px);
     margin-top: clamp(42px, 6vh, 64px);
-    perspective: 900px;
+    padding: 18px 24px;
+    perspective: 1000px;
 }
 
 .hero__tool {
-    width: 104px;
-    height: 104px;
+    width: 124px;
+    height: 124px;
     display: grid;
     place-items: center;
     border: 0;
@@ -105,26 +108,21 @@
     background: transparent;
     box-shadow: none;
     transform-style: preserve-3d;
-    filter: drop-shadow(0 13px 10px rgba(0, 0, 0, .22))
-            drop-shadow(0 3px 3px rgba(0, 0, 0, .12));
+    transform: perspective(700px) rotateX(var(--tilt-y, 0deg)) rotateY(var(--tilt-x, 0deg)) scale(var(--hover-scale, 1));
+    translate: 0 0;
+    filter: drop-shadow(0 15px 12px rgba(0, 0, 0, .22))
+            drop-shadow(0 4px 4px rgba(0, 0, 0, .12));
     animation: toolFloat 5s ease-in-out infinite;
-    transition: filter .3s ease, transform .3s ease;
+    transition: transform .18s ease-out, filter .25s ease-out;
+    will-change: transform, translate, filter;
 }
-
-.hero__tool:hover {
-    filter: drop-shadow(0 20px 15px rgba(0, 0, 0, .26))
-            drop-shadow(0 5px 4px rgba(0, 0, 0, .14));
-    transform: translateY(-7px) rotateX(8deg) rotateY(-7deg) scale(1.08);
-}
-
-.hero__tool:nth-child(2) { animation-delay: -1.7s; }
-.hero__tool:nth-child(3) { animation-delay: -3.2s; }
 
 .hero__tool img {
-    width: 88px;
-    height: 88px;
+    width: 108px;
+    height: 108px;
     object-fit: contain;
-    transform: rotateY(-8deg) rotateX(5deg);
+    transform: translateZ(18px);
+    pointer-events: none;
 }
 
 .hero__tool--ps span {
@@ -135,10 +133,19 @@
     border-radius: 0;
     background: transparent;
     color: #1473e6;
-    font-size: 64px;
+    font-size: 78px;
     line-height: 1;
     font-weight: 700;
     letter-spacing: -.09em;
+    transform: translateZ(18px);
+}
+
+.hero__tool:nth-child(2) { animation-delay: -1.7s; }
+.hero__tool:nth-child(3) { animation-delay: -3.2s; }
+
+.hero__tool.is-near {
+    filter: drop-shadow(0 23px 17px rgba(0, 0, 0, .28))
+            drop-shadow(0 7px 6px rgba(0, 0, 0, .16));
 }
 
 .hero__cta {
@@ -157,8 +164,8 @@
 .hero__cta:hover .hero__arrow { transform: translateY(4px); }
 
 @keyframes toolFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -9px; }
 }
 
 @keyframes heroRise {
@@ -168,14 +175,15 @@
 
 @media (max-width: 600px) {
     .hero { min-height: 92svh; padding: 130px 0 90px; }
-    .hero__tool { width: 76px; height: 76px; }
-    .hero__tool img { width: 68px; height: 68px; }
-    .hero__tool--ps span { font-size: 54px; }
-    .hero__tools { gap: 28px; }
+    .hero__tools { gap: 28px; padding: 14px 8px; }
+    .hero__tool { width: 86px; height: 86px; }
+    .hero__tool img { width: 78px; height: 78px; }
+    .hero__tool--ps span { font-size: 62px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .hero__title, .hero__experience, .hero__impact, .hero__tool {
         animation: none;
+        transition: none;
     }
 }
