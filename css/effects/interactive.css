@@ -254,3 +254,27 @@
     }
 
 }
+
+/* Subtle neutral cursor-following light, desktop only */
+.global-glow {
+  position:fixed;
+  z-index:9998;
+  left:0;
+  top:0;
+  width:360px;
+  height:360px;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle,rgba(255,255,255,.095) 0%,rgba(255,255,255,.045) 28%,transparent 70%);
+  filter:blur(22px);
+  transform:translate(-50%,-50%);
+  transition:opacity .35s ease;
+  mix-blend-mode:soft-light;
+}
+@media (pointer:coarse), (max-width:768px) {
+  .global-glow { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .global-glow { display:none; }
+}
