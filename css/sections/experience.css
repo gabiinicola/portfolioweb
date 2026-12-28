@@ -38,7 +38,7 @@
 .chat-bubble time { position:absolute; right:8px; bottom:4px; color:#8c8d83; font-size:8px; white-space:nowrap; }
 .chat-bubble--client { align-self:flex-start; background:#fff; border-top-left-radius:3px; }
 .chat-bubble--me { align-self:flex-end; background:#dce8d2; border-top-right-radius:3px; }
-.chat-attachment,.chat-transfer,.chat-file-final { display:flex; align-items:center; gap:9px; width:82%; padding:10px; border-radius:9px; background:#fff; color:#33352e; opacity:0; animation:chatMessageIn .55s ease-out forwards; }
+.chat-attachment,.chat-transfer,.chat-file-final { display:flex; align-items:center; gap:9px; width:82%; padding:10px; border-radius:9px; background:#fff; color:#33352e; opacity:0; animation:chatMessageIn .75s ease-out forwards; animation-play-state:paused; }
 .chat-file-icon,.chat-bank-icon { width:30px; height:30px; display:grid; place-items:center; border-radius:7px; background:#e8e7df; color:#4e5148; font-size:17px; }
 .chat-attachment span:nth-child(2),.chat-transfer span:nth-child(2) { display:grid; gap:3px; }
 .chat-attachment strong,.chat-transfer strong,.chat-file-final strong { font-size:10px; }
@@ -128,3 +128,15 @@
 .chat-preview i { width:12px;height:12px;right:3px;top:4px;border-radius:50%;background:#e5d8bd; }
 .chat-preview b { width:23px;height:8px;left:6px;top:15px;border-radius:50%;background:#46564d; }
 .chat-money-icon { border-radius:50%; background:#d8efdf; color:#16834a; font-size:19px; font-weight:700; }
+
+/* All first-chat elements remain frozen until the slide is actually viewed. */
+.process__slide--payment .chat-bubble,
+.process__slide--payment .chat-attachment,
+.process__slide--payment .chat-transfer {
+  animation-play-state:paused;
+}
+.process__slide--payment.is-chat-playing .chat-bubble,
+.process__slide--payment.is-chat-playing .chat-attachment,
+.process__slide--payment.is-chat-playing .chat-transfer {
+  animation-play-state:running;
+}
