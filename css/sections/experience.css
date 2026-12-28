@@ -194,3 +194,27 @@
  .process__copy .process__timing-title { font-size:clamp(1.8rem,7.1vw,2.2rem); white-space:nowrap; }
  .process__copy .process__timing-intro { font-size:.92rem; }
 }
+
+
+/* Shared two-tone headline language for process slides. */
+.process__copy .process__timing-title span { color:#242522; }
+.process__copy .process__timing-title em { color:#96958d; font-style:normal; }
+
+/* Chat messages softly leave the stage before the sequence loops. */
+.process__slide .chat-bubble,
+.process__slide .chat-attachment,
+.process__slide .chat-transfer,
+.process__slide .chat-file-final,
+.process__slide .chat-timeline {
+  transition: opacity .85s ease, transform .85s ease;
+}
+.process__slide.is-chat-fading .chat-bubble,
+.process__slide.is-chat-fading .chat-attachment,
+.process__slide.is-chat-fading .chat-transfer,
+.process__slide.is-chat-fading .chat-file-final,
+.process__slide.is-chat-fading .chat-timeline {
+  opacity:0 !important;
+  transform:translateY(5px) scale(.94) !important;
+}
+.process__slide--payment .process__copy .process__first-title em,
+.process__slide--delivery .process__copy h3 em { color:#96958d; font-style:normal; }
