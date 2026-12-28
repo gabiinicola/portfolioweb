@@ -25,3 +25,36 @@ svg{display:block}
 .no-scroll{overflow:hidden}
 .text-center{text-align:center}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Minimal page-load progress indicator */
+.page-loader {
+  position:fixed;
+  inset:0 0 auto;
+  z-index:9999;
+  height:2px;
+  pointer-events:none;
+  background:rgba(23,23,23,.08);
+  opacity:1;
+  transition:opacity .35s ease;
+}
+.page-loader__bar {
+  display:block;
+  width:0;
+  height:100%;
+  background:#171717;
+  animation:page-loader-progress 1.5s cubic-bezier(.22,1,.36,1) forwards;
+}
+.page-loader.is-complete { opacity:0; }
+.page-loader.is-complete .page-loader__bar {
+  width:100%;
+  animation:none;
+  transition:width .25s ease;
+}
+@keyframes page-loader-progress {
+  from { width:0; }
+  to { width:88%; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .page-loader__bar { animation-duration:.01ms; }
+  .page-loader { transition:none; }
+}
