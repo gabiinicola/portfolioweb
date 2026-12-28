@@ -24,7 +24,7 @@
 .work__count strong { color: #f5f5f2; font-weight: 500; }
 .work__total { color: #c3c3c4; }
 .work__grid { display: block; width: 100%; overflow: hidden; position: relative; -webkit-mask-image: linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%); mask-image: linear-gradient(90deg,transparent 0,#000 3%,#000 97%,transparent 100%); }
-.work__track { display: flex; width: max-content; gap: 22px; will-change: transform; animation: work-marquee 105s linear infinite; }
+.work__track { display: flex; width: max-content; gap: 0; will-change: transform; animation: work-marquee 105s linear infinite; }
 .work__track-group { display: flex; flex: none; gap: 22px; }
 .work__grid.is-paused .work__track { animation-play-state: paused; }
 .work__item { flex: 0 0 clamp(210px,22vw,280px); width: clamp(210px,22vw,280px); min-width: 0; }
