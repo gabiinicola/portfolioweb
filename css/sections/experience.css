@@ -111,3 +111,20 @@
 .process__slide--payment .chat-transfer { border-top-right-radius:3px; }
 .process__slide--payment.is-chat-playing .chat-attachment,
 .process__slide--payment.is-chat-playing .chat-transfer { animation-play-state:running; }
+
+/* First chat: strictly sequential message cascade and realistic attachment/payment cards. */
+.process__slide--payment .chat-in-1 { animation-delay:.45s; }
+.process__slide--payment .chat-in-2 { animation-delay:1.9s; }
+.process__slide--payment .chat-in-3 { animation-delay:3.35s; }
+.process__slide--payment .chat-in-4 { animation-delay:4.8s; }
+.process__slide--payment .chat-in-5 { animation-delay:6.25s; }
+.process__slide--payment .chat-in-6 { animation-delay:7.7s; }
+.process__slide--payment .chat-attachment,
+.process__slide--payment .chat-transfer { animation-duration:.75s; }
+.chat-preview { position:relative; width:34px; height:34px; flex:0 0 34px; overflow:hidden; border-radius:7px; background:linear-gradient(135deg,#d6d0c6,#8e9b91 48%,#d9c8ad); }
+.chat-preview::before,.chat-preview::after,.chat-preview i,.chat-preview b { content:""; position:absolute; display:block; filter:blur(3px); }
+.chat-preview::before { width:26px;height:18px;left:4px;top:3px;border-radius:50%;background:#667c70; }
+.chat-preview::after { width:30px;height:15px;left:2px;bottom:-2px;background:#b5a28b;transform:rotate(-15deg); }
+.chat-preview i { width:12px;height:12px;right:3px;top:4px;border-radius:50%;background:#e5d8bd; }
+.chat-preview b { width:23px;height:8px;left:6px;top:15px;border-radius:50%;background:#46564d; }
+.chat-money-icon { border-radius:50%; background:#d8efdf; color:#16834a; font-size:19px; font-weight:700; }
