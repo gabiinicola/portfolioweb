@@ -1,5 +1,7 @@
 /* HERO — gabi */
 .hero {
+    position: relative;
+    isolation: isolate;
     min-height: 100svh;
     display: flex;
     align-items: center;
@@ -9,7 +11,27 @@
     overflow: hidden;
 }
 
-.hero .container { width: min(1280px, 92%); }
+.hero .container {
+    position: relative;
+    z-index: 2;
+    width: min(1280px, 92%);
+}
+
+/* Desvanecido oscuro sutil al pie de la portada */
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    inset: auto 0 0;
+    height: clamp(120px, 22vh, 240px);
+    pointer-events: none;
+    background: linear-gradient(
+        to bottom,
+        transparent 0%,
+        rgba(0, 0, 0, .035) 38%,
+        rgba(0, 0, 0, .14) 100%
+    );
+}
 
 .hero__content {
     width: 100%;
@@ -65,31 +87,44 @@
 
 .hero__tools {
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: clamp(34px, 5vw, 58px);
+    gap: clamp(42px, 6vw, 72px);
     margin-top: clamp(42px, 6vh, 64px);
+    perspective: 900px;
 }
 
 .hero__tool {
-    width: 92px;
-    height: 92px;
+    width: 104px;
+    height: 104px;
     display: grid;
     place-items: center;
     border: 0;
     border-radius: 0;
     background: transparent;
     box-shadow: none;
+    transform-style: preserve-3d;
+    filter: drop-shadow(0 13px 10px rgba(0, 0, 0, .22))
+            drop-shadow(0 3px 3px rgba(0, 0, 0, .12));
     animation: toolFloat 5s ease-in-out infinite;
+    transition: filter .3s ease, transform .3s ease;
+}
+
+.hero__tool:hover {
+    filter: drop-shadow(0 20px 15px rgba(0, 0, 0, .26))
+            drop-shadow(0 5px 4px rgba(0, 0, 0, .14));
+    transform: translateY(-7px) rotateX(8deg) rotateY(-7deg) scale(1.08);
 }
 
 .hero__tool:nth-child(2) { animation-delay: -1.7s; }
 .hero__tool:nth-child(3) { animation-delay: -3.2s; }
 
 .hero__tool img {
-    width: 78px;
-    height: 78px;
+    width: 88px;
+    height: 88px;
     object-fit: contain;
+    transform: rotateY(-8deg) rotateX(5deg);
 }
 
 .hero__tool--ps span {
@@ -133,10 +168,10 @@
 
 @media (max-width: 600px) {
     .hero { min-height: 92svh; padding: 130px 0 90px; }
-    .hero__tool { width: 70px; height: 70px; }
-    .hero__tool img { width: 62px; height: 62px; }
-    .hero__tool--ps span { font-size: 52px; }
-    .hero__tools { gap: 22px; }
+    .hero__tool { width: 76px; height: 76px; }
+    .hero__tool img { width: 68px; height: 68px; }
+    .hero__tool--ps span { font-size: 54px; }
+    .hero__tools { gap: 28px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
