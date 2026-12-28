@@ -196,3 +196,15 @@ document.addEventListener("DOMContentLoaded", () => {
   }, { root: rail, threshold: [0.6] });
   slides.forEach((slide) => observer.observe(slide));
 })();
+
+
+/* Subtle navbar transition after leaving the hero. */
+(() => {
+  const navbar = document.querySelector(".navbar");
+  const hero = document.querySelector("#hero");
+  if (!navbar || !hero || !("IntersectionObserver" in window)) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    navbar.classList.toggle("navbar--scrolled", !entry.isIntersecting);
+  }, { threshold: 0.02 });
+  observer.observe(hero);
+})();
