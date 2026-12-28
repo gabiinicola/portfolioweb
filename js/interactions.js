@@ -92,3 +92,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
 });
+/* HORIZONTAL PROCESS NAVIGATION */
+(() => {
+  const rail = document.getElementById("process-rail");
+  if (!rail) return;
+  const slides = Array.from(rail.querySelectorAll(".process__slide"));
+  const prev = document.getElementById("process-prev");
+  const next = document.getElementById("process-next");
+  const update = () => {
+    const index = Math.round(rail.scrollLeft / (slides[0]?.getBoundingClientRect().width + 20 || 1));
+    if (prev) prev.disabled = index <= 0;
+    if (next) next.disabled = index >= slides.length - 1;
+  };
+  const go = direction => {
+    const width = slides[0]?.getBoundingClientRect().width || rail.clientWidth;
+    rail.scrollBy({ left: direction * (width + 20), behavior: "smooth" });
+  };
+  prev?.addEventListener("click", () => go(-1));
+  next?.addEventListener("click", () => go(1));
+  rail.addEventListener("scroll", update, { passive: true });
+  rail.addEventListener("wheel", event => {
+    if (Math.abs(event.deltaY) > Math.abs(event.deltaX) && rail.scrollWidth > rail.clientWidth) {
+      event.preventDefault();
+      rail.scrollBy({ left: event.deltaY, behavior: "auto" });
+    }
+  }, { passive: false });
+  update();
+})();
