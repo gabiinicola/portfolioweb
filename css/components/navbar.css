@@ -82,8 +82,8 @@
   -webkit-backdrop-filter:blur(18px);
 }
 @keyframes navbarEntrance {
-  from { opacity:0; transform:translateY(-12px); }
-  to { opacity:1; transform:translateY(0); }
+  from { opacity:0; }
+  to { opacity:1; }
 }
 @media(max-width:700px) {
   .navbar { padding:20px 0; }
@@ -113,3 +113,8 @@
   opacity:0;
   pointer-events:none;
 }
+
+/* Keep scroll-direction transform in control after the entrance animation. */
+.navbar { animation:navbarEntrance .85s ease both; }
+.navbar.navbar--hidden { translate:0 calc(-100% - 12px); }
+.navbar:not(.navbar--hidden) { translate:0 0; }
