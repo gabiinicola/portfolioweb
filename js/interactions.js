@@ -121,12 +121,15 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 
-/* CHAT STORY LOOP: reliably replay CSS animations and fade after the final event. */
+/* CHAT STORY LOOP: animations begin only when the process section enters the viewport. */
 (() => {
+  const section = document.getElementById("process");
   const rail = document.getElementById("process-rail");
-  if (!rail) return;
+  if (!section || !rail) return;
   const slides = Array.from(rail.querySelectorAll(".process__slide"));
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let sectionIsVisible = false;
+  let slideObserver = null;
 
   slides.forEach((slide) => {
     let timer;
@@ -137,14 +140,14 @@ document.addEventListener("DOMContentLoaded", () => {
     ));
 
     const play = () => {
+      if (!sectionIsVisible) return;
       if (reduced) {
         slide.classList.add("is-chat-playing");
+        hasStarted = true;
         return;
       }
       window.clearTimeout(timer);
       slide.classList.remove("is-chat-fading", "is-chat-playing");
-
-      // Explicitly clear the previous CSS animation state before replaying.
       animatedItems.forEach((item) => {
         item.style.animation = "none";
         item.style.opacity = "0";
@@ -157,11 +160,11 @@ document.addEventListener("DOMContentLoaded", () => {
         item.style.removeProperty("transform");
       });
       void slide.offsetWidth;
-
       slide.classList.add("is-chat-playing");
       hasStarted = true;
       const lastDelay = Number(slide.dataset.loopEnd || 7.25);
       timer = window.setTimeout(() => {
+        if (!sectionIsVisible) return;
         slide.classList.add("is-chat-fading");
         timer = window.setTimeout(play, 900);
       }, (lastDelay + 4) * 1000);
@@ -169,42 +172,80 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (visual) {
       visual.addEventListener("pointerenter", () => {
-        if (hasStarted) play();
+        if (hasStarted && sectionIsVisible) play();
       });
       visual.addEventListener("focusin", () => {
-        if (hasStarted) play();
+        if (hasStarted && sectionIsVisible) play();
       });
       visual.setAttribute("tabindex", "0");
     }
 
     slide._startChatLoop = () => {
-      if (!hasStarted) play();
+      if (sectionIsVisible && !hasStarted) play();
     };
   });
 
+  const observeVisibleSlides = () => {
+    if (slideObserver) slideObserver.disconnect();
+    slideObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+          entry.target._startChatLoop?.();
+        }
+      });
+    }, { root: rail, threshold: [0.6] });
+    slides.forEach((slide) => slideObserver.observe(slide));
+  };
+
   if (!("IntersectionObserver" in window)) {
+    sectionIsVisible = true;
     slides[0]?._startChatLoop?.();
     return;
   }
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-        entry.target._startChatLoop?.();
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { root: rail, threshold: [0.6] });
-  slides.forEach((slide) => observer.observe(slide));
+
+  const sectionObserver = new IntersectionObserver(([entry]) => {
+    sectionIsVisible = entry.isIntersecting && entry.intersectionRatio >= 0.18;
+    if (sectionIsVisible) {
+      observeVisibleSlides();
+    } else if (slideObserver) {
+      slideObserver.disconnect();
+    }
+  }, { threshold: [0, 0.18] });
+  sectionObserver.observe(section);
 })();
 
 
-/* Subtle navbar transition after leaving the hero. */
+/* Navbar hides while scrolling down and reappears while scrolling up. */
 (() => {
   const navbar = document.querySelector(".navbar");
-  const hero = document.querySelector("#hero");
-  if (!navbar || !hero || !("IntersectionObserver" in window)) return;
-  const observer = new IntersectionObserver(([entry]) => {
-    navbar.classList.toggle("navbar--scrolled", !entry.isIntersecting);
-  }, { threshold: 0.02 });
-  observer.observe(hero);
+  if (!navbar) return;
+  let previousY = window.scrollY;
+  let ticking = false;
+  const topThreshold = 36;
+  const movementThreshold = 5;
+
+  const updateNavbar = () => {
+    const currentY = window.scrollY;
+    const delta = currentY - previousY;
+
+    if (currentY <= topThreshold) {
+      navbar.classList.remove("navbar--hidden", "navbar--scrolled");
+    } else {
+      navbar.classList.add("navbar--scrolled");
+      if (delta > movementThreshold) {
+        navbar.classList.add("navbar--hidden");
+      } else if (delta < -movementThreshold) {
+        navbar.classList.remove("navbar--hidden");
+      }
+    }
+    previousY = currentY;
+    ticking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateNavbar);
+      ticking = true;
+    }
+  }, { passive: true });
 })();
