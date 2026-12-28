@@ -121,19 +121,71 @@ document.addEventListener("DOMContentLoaded", () => {
 })();
 
 
-/* PLAY EACH CHAT ONLY WHEN ITS SLIDE ENTERS VIEW — ONCE */
+/* CHAT STORY LOOP: play on entry, fade four seconds after the last message,
+   replay automatically, and restart immediately when the user hovers/taps the visual. */
 (() => {
   const rail = document.getElementById("process-rail");
   if (!rail) return;
-  const slides = rail.querySelectorAll(".process__slide");
+  const slides = Array.from(rail.querySelectorAll(".process__slide"));
+  const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  slides.forEach((slide) => {
+    let loopTimer = null;
+    let started = false;
+    const visual = slide.querySelector(".process__visual");
+    const lastMessage = slide.querySelector(".chat-in-5, .chat-in-6") ||
+      slide.querySelector(".chat-bubble:last-of-type, .chat-file-final:last-of-type");
+
+    const getLastDelay = () => {
+      if (!lastMessage) return 0;
+      const style = getComputedStyle(lastMessage);
+      const delay = style.animationDelay.split(",")[0].trim();
+      const duration = style.animationDuration.split(",")[0].trim();
+      const seconds = value => value.endsWith("ms") ? parseFloat(value) / 1000 : parseFloat(value) || 0;
+      return seconds(delay) + seconds(duration);
+    };
+
+    const play = () => {
+      if (prefersReduced) {
+        slide.classList.add("is-chat-playing");
+        return;
+      }
+      clearTimeout(loopTimer);
+      slide.classList.remove("is-chat-fading", "is-chat-playing");
+      // Force a style flush so CSS animations restart from their first frame.
+      void slide.offsetWidth;
+      slide.classList.add("is-chat-playing");
+      started = true;
+      const sequenceEnd = getLastDelay();
+      loopTimer = window.setTimeout(() => {
+        slide.classList.add("is-chat-fading");
+        loopTimer = window.setTimeout(play, 900);
+      }, (sequenceEnd + 4) * 1000);
+    };
+
+    if (visual) {
+      visual.addEventListener("pointerenter", () => {
+        if (started) play();
+      });
+      visual.addEventListener("focusin", () => {
+        if (started) play();
+      });
+      visual.setAttribute("tabindex", "0");
+    }
+
+    slide._startChatLoop = () => {
+      if (!started) play();
+    };
+  });
+
   if (!("IntersectionObserver" in window)) {
-    slides[0]?.classList.add("is-chat-playing");
+    slides[0]?._startChatLoop?.();
     return;
   }
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
-        entry.target.classList.add("is-chat-playing");
+        entry.target._startChatLoop?.();
         observer.unobserve(entry.target);
       }
     });
