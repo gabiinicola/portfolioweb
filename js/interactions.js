@@ -1,3 +1,22 @@
+/* CURSOR LIGHT — initialized immediately, independent of DOMContentLoaded */
+(() => {
+  const init = () => {
+    const glow = document.querySelector(".global-glow");
+    if (!glow) return;
+    const pointer = window.matchMedia("(pointer: fine)");
+    if (!pointer.matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.addEventListener("pointermove", (event) => {
+      glow.style.setProperty("--cursor-x", event.clientX + "px");
+      glow.style.setProperty("--cursor-y", event.clientY + "px");
+      glow.classList.add("is-active");
+    }, {passive:true});
+    document.addEventListener("pointerleave", () => glow.classList.remove("is-active"));
+    window.addEventListener("blur", () => glow.classList.remove("is-active"));
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init, {once:true});
+  else init();
+})();
+
 /* ==========================================================
    GABIEDICION PORTFOLIO
    Version: 1.1
