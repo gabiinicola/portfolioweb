@@ -255,22 +255,22 @@
 
 }
 
-/* Subtle neutral cursor-following light, desktop only */
+
+/* Visible neutral cursor-following light, desktop only */
 .global-glow {
   position:fixed;
   z-index:9998;
   left:0;
   top:0;
-  width:360px;
-  height:360px;
+  width:420px;
+  height:420px;
   border-radius:50%;
   pointer-events:none;
   opacity:0;
-  background:radial-gradient(circle,rgba(255,255,255,.095) 0%,rgba(255,255,255,.045) 28%,transparent 70%);
-  filter:blur(22px);
+  background:radial-gradient(circle,rgba(90,90,90,.14) 0%,rgba(90,90,90,.075) 32%,rgba(90,90,90,.025) 55%,transparent 72%);
+  filter:blur(18px);
   transform:translate(-50%,-50%);
-  transition:opacity .35s ease;
-  mix-blend-mode:soft-light;
+  transition:opacity .25s ease;
 }
 @media (pointer:coarse), (max-width:768px) {
   .global-glow { display:none; }
