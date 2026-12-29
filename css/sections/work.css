@@ -32,16 +32,6 @@
   flex: 0 0 clamp(210px,22vw,280px);
   width: clamp(210px,22vw,280px);
   min-width: 0;
-  transform: scale(1);
-  transform-origin: center center;
-  transition: transform .28s cubic-bezier(.2,.75,.25,1);
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .work__item:hover,
-  .work__item:focus-within {
-    z-index: 3;
-    transform: scale(1.045);
-  }
 }
 .work__media { position: relative; overflow: hidden; aspect-ratio: 9/14; border-radius: 13px; background: #242529; border: 1px solid rgba(255,255,255,.09); }
 .work__video { display: block; width: 100%; height: 100%; aspect-ratio: 9/14; object-fit: cover; background: #17181c; cursor: pointer; }
