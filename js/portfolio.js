@@ -5,7 +5,7 @@ const videoProjects = [
   { platform: "Facebook", views: "980 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499229/4-980k.mp4" },
   { platform: "Facebook", views: "950 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499241/9-950k.mp4" },
   { platform: "TikTok", views: "650 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798498003/13-650k.mp4" },
-  { platform: "Facebook", views: "570 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/2-570k.mp4" },
+  { platform: "TikTok", views: "570 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/2-570k.mp4" },
   { platform: "Facebook", views: "430 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499228/8-430k.mp4" },
   { platform: "Facebook", views: "420 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/5-420k.mp4" },
   { platform: "Facebook", views: "350 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/3-_350k.mp4" },
