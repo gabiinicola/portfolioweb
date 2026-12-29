@@ -160,8 +160,7 @@ function makeCard(item, index, duplicate = false) {
     appLink.href = item.link;
     appLink.target = "_blank";
     appLink.rel = "noopener noreferrer";
-    appLink.textContent = "↗";
-    appLink.setAttribute("aria-label", "Ver publicación original en la app");
+    appLink.innerHTML = '<span class="work__app-link-label">Ver en la app</span><span class="work__app-link-icon" aria-hidden="true">↗</span>
     footer.append(views, appLink);
   } else {
     footer.append(views);
