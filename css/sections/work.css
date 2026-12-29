@@ -224,3 +224,36 @@ body.work-viewer-open {
 @media (max-width: 650px) {
   .work__item-footer { flex-direction: row; align-items: center; justify-content: space-between; }
 }
+
+
+/* TAP PARA ACTIVAR SONIDO EN MÓVIL */
+.work__sound-toggle { display: none; }
+@media (max-width: 760px) {
+  .work__sound-toggle {
+    position: absolute;
+    left: 50%;
+    bottom: 14px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    max-width: calc(100% - 24px);
+    padding: 0 14px;
+    transform: translateX(-50%);
+    border: 1px solid rgba(255,255,255,.72);
+    border-radius: 999px;
+    color: #111214;
+    background: rgba(255,255,255,.92);
+    font: inherit;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    white-space: nowrap;
+    cursor: pointer;
+  }
+  .work__sound-toggle[aria-pressed="true"] {
+    color: #fff;
+    background: rgba(17,18,20,.82);
+  }
+}
