@@ -1,7 +1,7 @@
 const videoProjects = [
-  { platform: "Instagram", views: "3 M", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499236/1-_3M.mp4" },
-  { platform: "Facebook", views: "2 M", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499235/7-2m.mp4" },
-  { platform: "TikTok", views: "1,3 M", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499023/12-1.3m.mp4" },
+  { platform: "Instagram", views: "3 millones", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499236/1-_3M.mp4" },
+  { platform: "Facebook", views: "2 millones", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499235/7-2m.mp4" },
+  { platform: "TikTok", views: "1,3 millones", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499023/12-1.3m.mp4" },
   { platform: "Facebook", views: "980 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499229/4-980k.mp4" },
   { platform: "Facebook", views: "950 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499241/9-950k.mp4" },
   { platform: "TikTok", views: "650 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798498003/13-650k.mp4" },
@@ -34,7 +34,7 @@ function makeCard(item, index, duplicate = false) {
   video.className = "work__video";
   video.src = item.src;
   video.controls = !duplicate;
-  video.preload = "none";
+  video.preload = duplicate ? "none" : "auto";
   video.playsInline = true;
   video.setAttribute("aria-label", "Video " + number + " · " + item.views + " reproducciones");
   if (duplicate) {
@@ -49,9 +49,17 @@ function makeCard(item, index, duplicate = false) {
   const platform = document.createElement("span");
   platform.className = "work__platform";
   platform.textContent = item.platform;
+
   const views = document.createElement("span");
   views.className = "work__views-label";
-  views.textContent = item.views + " views";
+  const amount = document.createElement("strong");
+  amount.className = "work__views-amount";
+  amount.textContent = item.views;
+  const caption = document.createElement("span");
+  caption.className = "work__views-caption";
+  caption.textContent = " visualizaciones";
+  views.append(amount, caption);
+
   footer.append(platform, views);
   article.append(media, footer);
   return article;
