@@ -65,7 +65,9 @@ function openVideoViewer(video, trigger, item) {
     appLink.removeAttribute("href");
     appLink.hidden = true;
   }
-  video.controls = true;
+  video.controls = false;
+  video.setAttribute("controlsList", "nodownload nofullscreen noremoteplayback");
+  video.disablePictureInPicture = true;
   video.muted = false;
   video.preload = "auto";
   document.body.classList.add("work-viewer-open");
@@ -149,7 +151,7 @@ function makeCard(item, index, duplicate = false) {
   viewsNumber.textContent = item.views;
   const viewsCaption = document.createElement("span");
   viewsCaption.className = "work__views-caption";
-  viewsCaption.textContent = "de visualizaciones";
+  viewsCaption.textContent = item.views.includes("millones") ? "de visualizaciones" : "visualizaciones";
   views.append(viewsNumber, viewsCaption);
 
   if (item.link && !duplicate) {
@@ -158,7 +160,8 @@ function makeCard(item, index, duplicate = false) {
     appLink.href = item.link;
     appLink.target = "_blank";
     appLink.rel = "noopener noreferrer";
-    appLink.textContent = "Ver en la app";
+    appLink.textContent = "↗";
+    appLink.setAttribute("aria-label", "Ver publicación original en la app");
     footer.append(views, appLink);
   } else {
     footer.append(views);
