@@ -154,3 +154,27 @@ body.work-viewer-open {
     max-height: calc(100dvh - 52px);
   }
 }
+
+
+/* ENLACES A LAS PUBLICACIONES ORIGINALES */
+.work__app-link,
+.work-viewer__app-link {
+  color: #f5f5f2;
+  font-size: .76rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.work__app-link:hover,
+.work-viewer__app-link:hover { color: #bfc0c3; }
+.work-viewer__app-link {
+  justify-self: center;
+  margin-top: 13px;
+}
+.work-viewer__app-link[hidden] { display: none; }
+.work-viewer[open] { grid-template-rows: minmax(0, 1fr) auto; }
+.work-viewer__stage { grid-row: 1; }
+.work-viewer__app-link { grid-row: 2; }
+@media (max-width: 650px) {
+  .work__item-footer { flex-direction: row; align-items: center; justify-content: space-between; }
+}
