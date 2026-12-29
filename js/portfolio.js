@@ -37,6 +37,7 @@ function closeVideoViewer() {
   const video = viewerPlaceholder.video;
   video.pause();
   video.controls = false;
+  video.preload = "none";
   viewerPlaceholder.parentNode.insertBefore(video, viewerPlaceholder);
   viewerPlaceholder.remove();
   viewerPlaceholder = null;
@@ -65,6 +66,8 @@ function openVideoViewer(video, trigger, item) {
   }
   video.controls = true;
   video.muted = false;
+  video.preload = "auto";
+  video.load();
   document.body.classList.add("work-viewer-open");
   videoViewer.showModal();
   videoViewer.querySelector(".work-viewer__close").focus();
@@ -100,9 +103,9 @@ function makeCard(item, index, duplicate = false) {
   video.className = "work__video";
   video.src = item.src;
   video.controls = false;
-  video.preload = duplicate ? "none" : "auto";
+  video.preload = "none";
   video.playsInline = true;
-  video.setAttribute("aria-label", "Video " + number + " · " + item.views + " reproducciones");
+  video.setAttribute("aria-label", "Video " + number + " · " + item.views + " visualizaciones");
   if (duplicate) {
     video.tabIndex = -1;
     video.muted = true;
@@ -118,7 +121,7 @@ function makeCard(item, index, duplicate = false) {
     video.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
-        openVideoViewer(video, video);
+        openVideoViewer(video, video, item);
       }
     });
   }
@@ -141,7 +144,7 @@ function makeCard(item, index, duplicate = false) {
   footer.className = "work__item-footer";
   const views = document.createElement("strong");
   views.className = "work__views-amount";
-  views.textContent = item.views;
+  views.textContent = item.views + " de visualizaciones";
 
   if (item.link && !duplicate) {
     const appLink = document.createElement("a");
