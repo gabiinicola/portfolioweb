@@ -38,9 +38,7 @@ function closeVideoViewer() {
   video.pause();
   video.controls = false;
   video.pause();
-  video.removeAttribute("src");
-  video.load();
-  video.preload = "none";
+  video.preload = "auto";
   viewerPlaceholder.parentNode.insertBefore(video, viewerPlaceholder);
   viewerPlaceholder.remove();
   viewerPlaceholder = null;
@@ -70,10 +68,6 @@ function openVideoViewer(video, trigger, item) {
   video.controls = true;
   video.muted = false;
   video.preload = "auto";
-  if (!video.getAttribute("src")) {
-    video.src = video.dataset.videoSrc;
-    video.load();
-  }
   document.body.classList.add("work-viewer-open");
   videoViewer.showModal();
   videoViewer.querySelector(".work-viewer__close").focus();
@@ -107,9 +101,9 @@ function makeCard(item, index, duplicate = false) {
 
   const video = document.createElement("video");
   video.className = "work__video";
-  video.dataset.videoSrc = item.src;
+  video.src = item.src;
   video.controls = false;
-  video.preload = "none";
+  video.preload = duplicate ? "none" : "auto";
   video.playsInline = true;
   video.setAttribute("aria-label", "Video " + number + " · " + item.views + " visualizaciones");
   if (duplicate) {
