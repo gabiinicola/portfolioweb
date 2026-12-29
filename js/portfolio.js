@@ -1,11 +1,11 @@
 const videoProjects = [
   { platform: "Instagram", views: "3 millones", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499236/1-_3M.mp4" },
   { platform: "Facebook", views: "2 millones", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499235/7-2m.mp4" },
-  { platform: "TikTok", views: "1,3 millones", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499023/12-1.3m.mp4" },
+  { platform: "TikTok", views: "1,3 millones", link: "https://www.tiktok.com/@fabrilemustreams/video/7635343919722614034", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499023/12-1.3m.mp4" },
   { platform: "Facebook", views: "980 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499229/4-980k.mp4" },
   { platform: "Facebook", views: "950 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499241/9-950k.mp4" },
-  { platform: "TikTok", views: "650 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798498003/13-650k.mp4" },
-  { platform: "TikTok", views: "570 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/2-570k.mp4" },
+  { platform: "TikTok", views: "650 mil", link: "https://www.tiktok.com/@gabiedicion/video/7578943813582884107", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798498003/13-650k.mp4" },
+  { platform: "Facebook", views: "570 mil", link: "https://www.facebook.com/reel/1964958438222788", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/2-570k.mp4" },
   { platform: "Facebook", views: "430 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499228/8-430k.mp4" },
   { platform: "Facebook", views: "420 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/5-420k.mp4" },
   { platform: "Facebook", views: "350 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/3-_350k.mp4" },
@@ -14,7 +14,7 @@ const videoProjects = [
   { platform: "Facebook", views: "170 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499226/10-170k.mp4" },
   { platform: "Facebook", views: "150 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499236/11-150k.mp4" },
   { platform: "TikTok", views: "150 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497641/16-150k.mp4" },
-  { platform: "TikTok", views: "100 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497673/14-100k.mp4" }
+  { platform: "TikTok", views: "100 mil", link: "https://www.tiktok.com/@gabiedicion/video/7618713523740249351", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497673/14-100k.mp4" }
 ];
 
 
@@ -25,6 +25,7 @@ videoViewer.setAttribute("aria-label", "Video ampliado");
 videoViewer.innerHTML = `
   <button class="work-viewer__close" type="button" aria-label="Cerrar video">×</button>
   <div class="work-viewer__stage"></div>
+  <a class="work-viewer__app-link" target="_blank" rel="noopener noreferrer" hidden>Ver en la app</a>
 `;
 document.body.appendChild(videoViewer);
 const viewerStage = videoViewer.querySelector(".work-viewer__stage");
@@ -45,7 +46,7 @@ function closeVideoViewer() {
   viewerTrigger = null;
 }
 
-function openVideoViewer(video, trigger) {
+function openVideoViewer(video, trigger, item) {
   if (viewerPlaceholder) closeVideoViewer();
   document.querySelectorAll(".work__video").forEach(otherVideo => otherVideo.pause());
   const placeholder = document.createComment("work-video-position");
@@ -54,6 +55,14 @@ function openVideoViewer(video, trigger) {
   viewerPlaceholder = placeholder;
   viewerTrigger = trigger;
   viewerStage.replaceChildren(video);
+  const appLink = videoViewer.querySelector(".work-viewer__app-link");
+  if (item?.link) {
+    appLink.href = item.link;
+    appLink.hidden = false;
+  } else {
+    appLink.removeAttribute("href");
+    appLink.hidden = true;
+  }
   video.controls = true;
   video.muted = false;
   document.body.classList.add("work-viewer-open");
@@ -105,7 +114,7 @@ function makeCard(item, index, duplicate = false) {
     video.tabIndex = 0;
     video.setAttribute("role", "button");
     video.setAttribute("aria-label", "Abrir video " + number + " con sonido");
-    video.addEventListener("click", () => openVideoViewer(video, video));
+    video.addEventListener("click", () => openVideoViewer(video, video, item));
     video.addEventListener("keydown", event => {
       if (event.key === "Enter" || event.key === " ") {
         event.preventDefault();
@@ -122,7 +131,7 @@ function makeCard(item, index, duplicate = false) {
     enlarge.type = "button";
     enlarge.textContent = "Ampliar";
     enlarge.setAttribute("aria-label", "Ampliar video " + number);
-    enlarge.addEventListener("click", () => openVideoViewer(video, enlarge));
+    enlarge.addEventListener("click", () => openVideoViewer(video, enlarge, item));
     actions.appendChild(enlarge);
     article.appendChild(media);
     article.appendChild(actions);
@@ -130,21 +139,21 @@ function makeCard(item, index, duplicate = false) {
 
   const footer = document.createElement("div");
   footer.className = "work__item-footer";
-  const platform = document.createElement("span");
-  platform.className = "work__platform";
-  platform.textContent = item.platform;
+  const views = document.createElement("strong");
+  views.className = "work__views-amount";
+  views.textContent = item.views;
 
-  const views = document.createElement("span");
-  views.className = "work__views-label";
-  const amount = document.createElement("strong");
-  amount.className = "work__views-amount";
-  amount.textContent = item.views;
-  const caption = document.createElement("span");
-  caption.className = "work__views-caption";
-  caption.textContent = " visualizaciones";
-  views.append(amount, caption);
-
-  footer.append(platform, views);
+  if (item.link && !duplicate) {
+    const appLink = document.createElement("a");
+    appLink.className = "work__app-link";
+    appLink.href = item.link;
+    appLink.target = "_blank";
+    appLink.rel = "noopener noreferrer";
+    appLink.textContent = "Ver en la app";
+    footer.append(views, appLink);
+  } else {
+    footer.append(views);
+  }
   if (duplicate) article.append(media, footer);
   else article.append(footer);
   return article;
