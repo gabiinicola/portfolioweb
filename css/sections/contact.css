@@ -16,3 +16,36 @@
 .site-footer a { color:#171717; }
 @media(max-width:760px) { .contact__buttons { grid-template-columns:repeat(5,minmax(132px,1fr)); overflow-x:auto; padding:0 0 8px; } .contact__button { padding:20px 16px; } .contact__identity { gap:9px; } .contact__description { margin-bottom:40px; } .site-footer { margin-top:80px; } }
 
+
+
+/* Carrusel automático de medios de contacto en celular. */
+@media (max-width:760px) and (prefers-reduced-motion:no-preference) {
+  .contact__buttons {
+    display:block;
+    overflow:hidden;
+    width:100%;
+    padding:0;
+  }
+  .contact__track {
+    display:flex;
+    width:max-content;
+    animation:contact-marquee 24s linear infinite;
+    will-change:transform;
+  }
+  .contact__track.is-paused { animation-play-state:paused; }
+  .contact__group {
+    display:flex;
+    flex:0 0 auto;
+    gap:14px;
+    padding-right:14px;
+  }
+  .contact__button {
+    flex:0 0 190px;
+    min-height:68px;
+    padding:20px 16px;
+  }
+}
+@keyframes contact-marquee {
+  from { transform:translateX(0); }
+  to { transform:translateX(-50%); }
+}
