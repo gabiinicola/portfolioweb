@@ -201,3 +201,38 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!ticking) { requestAnimationFrame(updateNavbar); ticking = true; }
   }, { passive: true });
 })();
+
+/* CONTACTO: carrusel automático en pantallas pequeñas. */
+(() => {
+  const initContactCarousel = () => {
+    const buttons = document.querySelector(".contact__buttons");
+    if (!buttons || buttons.dataset.carouselReady === "true") return;
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    if (!mobile.matches || reduced.matches) return;
+
+    const originalLinks = Array.from(buttons.children);
+    if (originalLinks.length < 2) return;
+    const track = document.createElement("div");
+    track.className = "contact__track";
+    const group = document.createElement("div");
+    group.className = "contact__group";
+    originalLinks.forEach(link => group.appendChild(link));
+    const clone = group.cloneNode(true);
+    clone.classList.add("contact__group--clone");
+    clone.setAttribute("aria-hidden", "true");
+    clone.querySelectorAll("a").forEach(link => link.setAttribute("tabindex", "-1"));
+    track.append(group, clone);
+    buttons.replaceChildren(track);
+    buttons.dataset.carouselReady = "true";
+    buttons.addEventListener("focusin", () => track.classList.add("is-paused"));
+    buttons.addEventListener("focusout", event => {
+      if (!buttons.contains(event.relatedTarget)) track.classList.remove("is-paused");
+    });
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initContactCarousel, { once: true });
+  } else {
+    initContactCarousel();
+  }
+})();
