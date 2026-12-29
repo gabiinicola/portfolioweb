@@ -192,15 +192,6 @@ if (grid) {
   track.append(primary, clone);
   grid.replaceChildren(track);
 
-  const pause = () => grid.classList.add("is-paused");
-  const resume = () => grid.classList.remove("is-paused");
-  grid.addEventListener("mouseenter", pause);
-  grid.addEventListener("mouseleave", resume);
-  grid.addEventListener("focusin", pause);
-  grid.addEventListener("focusout", event => {
-    if (!grid.contains(event.relatedTarget)) resume();
-  });
-
   // En celular, reproducir en silencio solo las tarjetas que están realmente a la vista.
   if (window.matchMedia("(max-width: 760px)").matches && "IntersectionObserver" in window) {
     const mobileVideos = new IntersectionObserver(entries => {
