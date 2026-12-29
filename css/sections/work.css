@@ -29,7 +29,7 @@
 .work__grid.is-paused .work__track { animation-play-state: paused; }
 .work__item { flex: 0 0 clamp(210px,22vw,280px); width: clamp(210px,22vw,280px); min-width: 0; }
 .work__media { position: relative; overflow: hidden; aspect-ratio: 9/14; border-radius: 13px; background: #242529; border: 1px solid rgba(255,255,255,.09); }
-.work__video { display: block; width: 100%; height: 100%; aspect-ratio: 9/14; object-fit: cover; background: #17181c; }
+.work__video { display: block; width: 100%; height: 100%; aspect-ratio: 9/14; object-fit: cover; background: #17181c; cursor: pointer; }
 .work__item-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 1px 0; color: #f2f2ef; }
 .work__platform { font-size: .82rem; color: #a5a6aa; }
 .work__views-label { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; color: #a5a6aa; }
@@ -83,6 +83,11 @@
 
 /* VISOR 9:16 CON FONDO DESENFOCADO */
 .work-viewer {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  align-self: center;
+  justify-self: center;
   width: min(420px, calc(100vw - 32px));
   max-width: none;
   max-height: calc(100dvh - 32px);
