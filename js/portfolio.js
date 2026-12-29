@@ -13,7 +13,7 @@ const videoProjects = [
   { platform: "TikTok", views: "260 mil", link: "https://www.tiktok.com/@fabriyrochiok/video/7701459409460792594", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497656/15-260k.mp4" },
   { platform: "Facebook", views: "170 mil", link: "https://www.facebook.com/reel/1530327032227866", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499226/10-170k.mp4" },
   { platform: "Facebook", views: "150 mil", link: "https://www.facebook.com/reel/1589257846043083", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499236/11-150k.mp4" },
-  { platform: "TikTok", views: "150 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497641/16-150k.mp4" },
+  { platform: "TikTok", views: "150 mil", link: "https://www.tiktok.com/@fabriyrochiok/video/7702626266989464850", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497641/16-150k.mp4" },
   { platform: "TikTok", views: "100 mil", link: "https://www.tiktok.com/@gabiedicion/video/7618713523740249351", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497673/14-100k.mp4" }
 ];
 
