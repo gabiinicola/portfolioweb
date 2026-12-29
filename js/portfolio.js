@@ -17,6 +17,55 @@ const videoProjects = [
   { platform: "TikTok", views: "100 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798497673/14-100k.mp4" }
 ];
 
+
+// Visor propio: amplía el video sin usar el fullscreen del navegador.
+const videoViewer = document.createElement("dialog");
+videoViewer.className = "work-viewer";
+videoViewer.setAttribute("aria-label", "Video ampliado");
+videoViewer.innerHTML = `
+  <button class="work-viewer__close" type="button" aria-label="Cerrar video">×</button>
+  <div class="work-viewer__stage"></div>
+`;
+document.body.appendChild(videoViewer);
+const viewerStage = videoViewer.querySelector(".work-viewer__stage");
+let viewerPlaceholder = null;
+let viewerTrigger = null;
+
+function closeVideoViewer() {
+  if (!viewerPlaceholder) return;
+  const video = viewerPlaceholder.video;
+  viewerPlaceholder.parentNode.insertBefore(video, viewerPlaceholder);
+  viewerPlaceholder.remove();
+  viewerPlaceholder = null;
+  if (videoViewer.open) videoViewer.close();
+  document.body.classList.remove("work-viewer-open");
+  if (viewerTrigger?.isConnected) viewerTrigger.focus();
+  viewerTrigger = null;
+}
+
+function openVideoViewer(video, trigger) {
+  if (viewerPlaceholder) closeVideoViewer();
+  document.querySelectorAll(".work__video").forEach(otherVideo => otherVideo.pause());
+  const placeholder = document.createComment("work-video-position");
+  placeholder.video = video;
+  video.parentNode.insertBefore(placeholder, video);
+  viewerPlaceholder = placeholder;
+  viewerTrigger = trigger;
+  viewerStage.replaceChildren(video);
+  document.body.classList.add("work-viewer-open");
+  videoViewer.showModal();
+  videoViewer.querySelector(".work-viewer__close").focus();
+}
+
+videoViewer.querySelector(".work-viewer__close").addEventListener("click", closeVideoViewer);
+videoViewer.addEventListener("click", event => {
+  if (event.target === videoViewer) closeVideoViewer();
+});
+videoViewer.addEventListener("cancel", event => {
+  event.preventDefault();
+  closeVideoViewer();
+});
+
 const grid = document.getElementById("video-grid");
 const year = document.getElementById("year");
 if (year) year.textContent = new Date().getFullYear();
@@ -44,6 +93,20 @@ function makeCard(item, index, duplicate = false) {
   }
   media.appendChild(video);
 
+  if (!duplicate) {
+    const actions = document.createElement("div");
+    actions.className = "work__actions";
+    const enlarge = document.createElement("button");
+    enlarge.className = "work__enlarge";
+    enlarge.type = "button";
+    enlarge.textContent = "Ampliar";
+    enlarge.setAttribute("aria-label", "Ampliar video " + number);
+    enlarge.addEventListener("click", () => openVideoViewer(video, enlarge));
+    actions.appendChild(enlarge);
+    article.appendChild(media);
+    article.appendChild(actions);
+  }
+
   const footer = document.createElement("div");
   footer.className = "work__item-footer";
   const platform = document.createElement("span");
@@ -61,7 +124,8 @@ function makeCard(item, index, duplicate = false) {
   views.append(amount, caption);
 
   footer.append(platform, views);
-  article.append(media, footer);
+  if (duplicate) article.append(media, footer);
+  else article.append(footer);
   return article;
 }
 
