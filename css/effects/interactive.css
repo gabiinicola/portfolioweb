@@ -17,27 +17,4 @@
   .global-glow { display: none; }
 }
 
-/* Circular cursor synced with the page halo. */
-@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  html, html * { cursor: none !important; }
-  .custom-cursor {
-    position: fixed;
-    z-index: 10000;
-    left: var(--cursor-x, -100px);
-    top: var(--cursor-y, -100px);
-    width: 18px;
-    height: 18px;
-    border: 1px solid rgba(255,255,255,.9);
-    border-radius: 50%;
-    background: rgba(255,255,255,.10);
-    box-shadow: 0 0 14px rgba(255,255,255,.18);
-    pointer-events: none;
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(.8);
-    transition: opacity .16s ease, transform .16s ease, background .16s ease;
-  }
-  .custom-cursor.is-active {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-  }
-}
+/* Se conserva el cursor nativo del navegador. */
