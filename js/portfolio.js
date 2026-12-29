@@ -34,6 +34,8 @@ let viewerTrigger = null;
 function closeVideoViewer() {
   if (!viewerPlaceholder) return;
   const video = viewerPlaceholder.video;
+  video.pause();
+  video.controls = false;
   viewerPlaceholder.parentNode.insertBefore(video, viewerPlaceholder);
   viewerPlaceholder.remove();
   viewerPlaceholder = null;
@@ -52,9 +54,15 @@ function openVideoViewer(video, trigger) {
   viewerPlaceholder = placeholder;
   viewerTrigger = trigger;
   viewerStage.replaceChildren(video);
+  video.controls = true;
+  video.muted = false;
   document.body.classList.add("work-viewer-open");
   videoViewer.showModal();
   videoViewer.querySelector(".work-viewer__close").focus();
+  const playback = video.play();
+  if (playback?.catch) playback.catch(() => {
+    // Si el navegador bloquea el autoplay, los controles quedan disponibles.
+  });
 }
 
 videoViewer.querySelector(".work-viewer__close").addEventListener("click", closeVideoViewer);
@@ -82,7 +90,7 @@ function makeCard(item, index, duplicate = false) {
   const video = document.createElement("video");
   video.className = "work__video";
   video.src = item.src;
-  video.controls = !duplicate;
+  video.controls = false;
   video.preload = duplicate ? "none" : "auto";
   video.playsInline = true;
   video.setAttribute("aria-label", "Video " + number + " · " + item.views + " reproducciones");
@@ -92,6 +100,19 @@ function makeCard(item, index, duplicate = false) {
     video.controls = false;
   }
   media.appendChild(video);
+
+  if (!duplicate) {
+    video.tabIndex = 0;
+    video.setAttribute("role", "button");
+    video.setAttribute("aria-label", "Abrir video " + number + " con sonido");
+    video.addEventListener("click", () => openVideoViewer(video, video));
+    video.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openVideoViewer(video, video);
+      }
+    });
+  }
 
   if (!duplicate) {
     const actions = document.createElement("div");
