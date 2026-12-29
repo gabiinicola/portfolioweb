@@ -60,7 +60,7 @@
 /* ACCIÓN PARA AMPLIAR */
 .work__actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: center;
   padding: 10px 1px 0;
 }
 .work__enlarge {
@@ -144,7 +144,7 @@ body.work-viewer-open {
   overflow: hidden;
 }
 @media (max-width: 650px) {
-  .work__actions { justify-content: flex-start; }
+  .work__actions { justify-content: center; }
   .work-viewer {
     width: calc(100vw - 28px);
     padding: 12px;
