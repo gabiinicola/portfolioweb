@@ -1,6 +1,14 @@
 /* Full-screen intro loader: steady progress, then completion when assets load. */
 (() => {
+  // Temporarily disable the intro animation while the portfolio is being edited.
+  // Set this to true to restore the original loader without rebuilding it.
+  const ENABLE_INTRO_LOADER = false;
   const loader = document.getElementById("intro-loader");
+  if (!ENABLE_INTRO_LOADER) {
+    loader?.remove();
+    document.body.classList.remove("page-entering");
+    return;
+  }
   const fill = document.getElementById("intro-loader-fill");
   const label = document.getElementById("intro-loader-percent");
   if (!loader || !fill || !label) return;
