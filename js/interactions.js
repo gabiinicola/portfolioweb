@@ -2,7 +2,11 @@
 (() => {
   const initHalo = () => {
     const halo = document.querySelector(".global-glow");
-    if (!halo) return;
+    if (!halo || !window.matchMedia("(pointer: fine)").matches) return;
+    const cursor = document.createElement("span");
+    cursor.className = "custom-cursor";
+    cursor.setAttribute("aria-hidden", "true");
+    document.body.append(cursor);
     let raf = 0;
     let x = window.innerWidth / 2;
     let y = window.innerHeight / 2;
@@ -14,13 +18,22 @@
       raf = requestAnimationFrame(() => {
         halo.style.setProperty("--cursor-x", x + "px");
         halo.style.setProperty("--cursor-y", y + "px");
+        cursor.style.setProperty("--cursor-x", x + "px");
+        cursor.style.setProperty("--cursor-y", y + "px");
         halo.classList.add("is-active");
+        cursor.classList.add("is-active");
         raf = 0;
       });
     };
     document.addEventListener("pointermove", move, { passive: true });
-    document.documentElement.addEventListener("pointerleave", () => halo.classList.remove("is-active"));
-    window.addEventListener("blur", () => halo.classList.remove("is-active"));
+    document.documentElement.addEventListener("pointerleave", () => {
+      halo.classList.remove("is-active");
+      cursor.classList.remove("is-active");
+    });
+    window.addEventListener("blur", () => {
+      halo.classList.remove("is-active");
+      cursor.classList.remove("is-active");
+    });
   };
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initHalo, { once: true });
