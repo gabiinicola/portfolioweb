@@ -6,7 +6,7 @@ const videoProjects = [
   { platform: "Facebook", views: "950 mil", link: "https://www.facebook.com/reel/1276512727580403", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499241/9-950k.mp4" },
   { platform: "TikTok", views: "650 mil", link: "https://www.tiktok.com/@gabiedicion/video/7578943813582884107", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798498003/13-650k.mp4" },
   { platform: "Facebook", views: "570 mil", link: "https://www.facebook.com/reel/1964958438222788", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/2-570k.mp4" },
-  { platform: "Facebook", views: "430 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499228/8-430k.mp4" },
+  { platform: "Facebook", views: "430 mil", link: "https://www.facebook.com/reel/1552016613308696", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499228/8-430k.mp4" },
   { platform: "Facebook", views: "420 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/5-420k.mp4" },
   { platform: "Facebook", views: "350 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499234/3-_350k.mp4" },
   { platform: "Facebook", views: "300 mil", src: "https://res.cloudinary.com/lixo2sgy/video/upload/v1798499239/6-300k.mp4" },
