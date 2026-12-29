@@ -32,7 +32,9 @@
 .work__video { display: block; width: 100%; height: 100%; aspect-ratio: 9/14; object-fit: cover; background: #17181c; }
 .work__item-footer { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 1px 0; color: #f2f2ef; }
 .work__platform { font-size: .82rem; color: #a5a6aa; }
-.work__views-label { color: #a5a6aa; font-size: .78rem; }
+.work__views-label { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; text-align: right; color: #a5a6aa; }
+.work__views-amount { color: #fff; font-size: clamp(.95rem,1.25vw,1.12rem); line-height: 1; font-weight: 700; letter-spacing: -.035em; }
+.work__views-caption { color: #929397; font-size: .68rem; line-height: 1.2; letter-spacing: .015em; }
 .work__pagination { display: none !important; }
 @keyframes work-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (max-width: 1000px) {
@@ -47,6 +49,7 @@
   .work__item { flex-basis: 72vw; width: 72vw; }
   .work__media { border-radius: 9px; }
   .work__item-footer { align-items: flex-start; flex-direction: column; gap: 7px; padding-top: 10px; }
+  .work__views-label { align-items: flex-start; text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
   .work__grid { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
