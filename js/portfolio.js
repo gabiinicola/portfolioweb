@@ -127,13 +127,47 @@ function makeCard(item, index, duplicate = false) {
     video.tabIndex = 0;
     video.setAttribute("role", "button");
     video.setAttribute("aria-label", "Abrir video " + number + " con sonido");
-    video.addEventListener("click", () => openVideoViewer(video, video, item));
-    video.addEventListener("keydown", event => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        openVideoViewer(video, video, item);
-      }
-    });
+
+    if (mobilePreview) {
+      const soundToggle = document.createElement("button");
+      soundToggle.className = "work__sound-toggle";
+      soundToggle.type = "button";
+      soundToggle.textContent = "TAP PARA ACTIVAR SONIDO";
+      soundToggle.setAttribute("aria-pressed", "false");
+      soundToggle.setAttribute("aria-label", "Activar sonido del video");
+      const toggleSound = () => {
+        const enableSound = video.muted;
+        document.querySelectorAll(".work__video").forEach(otherVideo => {
+          if (otherVideo !== video) otherVideo.pause();
+        });
+        video.muted = !enableSound;
+        video.dataset.soundEnabled = enableSound ? "true" : "false";
+        soundToggle.textContent = enableSound ? "SONIDO ACTIVADO" : "TAP PARA ACTIVAR SONIDO";
+        soundToggle.setAttribute("aria-pressed", String(enableSound));
+        soundToggle.setAttribute("aria-label", enableSound ? "Silenciar video" : "Activar sonido del video");
+        video.play().catch(() => {});
+      };
+      soundToggle.addEventListener("click", event => {
+        event.stopPropagation();
+        toggleSound();
+      });
+      video.addEventListener("click", toggleSound);
+      video.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleSound();
+        }
+      });
+      media.appendChild(soundToggle);
+    } else {
+      video.addEventListener("click", () => openVideoViewer(video, video, item));
+      video.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          openVideoViewer(video, video, item);
+        }
+      });
+    }
   }
 
   if (!duplicate) {
@@ -199,7 +233,7 @@ if (grid) {
         const video = entry.target;
         if (video.closest(".work-viewer")) return;
         if (entry.isIntersecting && entry.intersectionRatio >= .72) {
-          video.muted = true;
+          if (video.dataset.soundEnabled !== "true") video.muted = true;
           video.play().catch(() => {});
         } else {
           video.pause();
