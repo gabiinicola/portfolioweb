@@ -142,9 +142,15 @@ function makeCard(item, index, duplicate = false) {
 
   const footer = document.createElement("div");
   footer.className = "work__item-footer";
-  const views = document.createElement("strong");
-  views.className = "work__views-amount";
-  views.textContent = item.views + " de visualizaciones";
+  const views = document.createElement("div");
+  views.className = "work__views-label";
+  const viewsNumber = document.createElement("strong");
+  viewsNumber.className = "work__views-number";
+  viewsNumber.textContent = item.views;
+  const viewsCaption = document.createElement("span");
+  viewsCaption.className = "work__views-caption";
+  viewsCaption.textContent = "de visualizaciones";
+  views.append(viewsNumber, viewsCaption);
 
   if (item.link && !duplicate) {
     const appLink = document.createElement("a");
