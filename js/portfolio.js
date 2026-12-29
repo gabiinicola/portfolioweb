@@ -103,10 +103,18 @@ function makeCard(item, index, duplicate = false) {
 
   const video = document.createElement("video");
   video.className = "work__video";
+  const mobilePreview = window.matchMedia("(max-width: 760px)").matches;
   video.src = item.src;
   video.controls = false;
-  video.preload = duplicate ? "none" : "auto";
+  video.preload = duplicate ? "none" : mobilePreview ? "metadata" : "auto";
   video.playsInline = true;
+  if (mobilePreview) {
+    video.muted = true;
+    video.loop = true;
+    video.autoplay = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("autoplay", "");
+  }
   video.setAttribute("aria-label", "Video " + number + " · " + item.views + " visualizaciones");
   if (duplicate) {
     video.tabIndex = -1;
@@ -160,7 +168,7 @@ function makeCard(item, index, duplicate = false) {
     appLink.href = item.link;
     appLink.target = "_blank";
     appLink.rel = "noopener noreferrer";
-    appLink.innerHTML = '<span class="work__app-link-label">Ver en la app</span><span class="work__app-link-icon" aria-hidden="true">↗</span>
+    appLink.innerHTML = '<span class="work__app-link-label">Ver en la app</span><span class="work__app-link-icon" aria-hidden="true">↗</span>';
     footer.append(views, appLink);
   } else {
     footer.append(views);
@@ -192,4 +200,21 @@ if (grid) {
   grid.addEventListener("focusout", event => {
     if (!grid.contains(event.relatedTarget)) resume();
   });
+
+  // En celular, reproducir en silencio solo las tarjetas que están realmente a la vista.
+  if (window.matchMedia("(max-width: 760px)").matches && "IntersectionObserver" in window) {
+    const mobileVideos = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const video = entry.target;
+        if (video.closest(".work-viewer")) return;
+        if (entry.isIntersecting && entry.intersectionRatio >= .72) {
+          video.muted = true;
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
+      });
+    }, { threshold: [.0, .72] });
+    primary.querySelectorAll(".work__video").forEach(video => mobileVideos.observe(video));
+  }
 }
